@@ -367,7 +367,8 @@ const LETT_SIN = {
   outdoor: ['apert'],
 };
 
-export function cercaLetteratura(ix, domanda, { max = 2 } = {}) {
+// Termini della domanda per la letteratura: [termine, peso, origine] (usato anche dal sito per scegliere la frase da citare).
+export function terminiLetteratura(domanda) {
   const cap = capisci(domanda);
   const q = ' ' + normalizza(domanda) + ' ';
   const termini = [...new Set([
@@ -379,6 +380,12 @@ export function cercaLetteratura(ix, domanda, { max = 2 } = {}) {
   const origini = forti.length ? forti : termini;
   for (const t of origini) pesati.push([t, 1, t]);
   for (const t of origini) for (const s of (LETT_SIN[t] || [])) if (!origini.includes(s)) pesati.push([s, 0.9, t]);
+  return { cap, origini, pesati };
+}
+export const radiciTesto = s => radici(s, false);
+
+export function cercaLetteratura(ix, domanda, { max = 2 } = {}) {
+  const { cap, origini, pesati } = terminiLetteratura(domanda);
   if (!pesati.length) return { capito: cap, risultati: [], totale: 0 };
 
   const candidati = [];

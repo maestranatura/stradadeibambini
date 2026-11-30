@@ -43,7 +43,7 @@ import { inflateSync } from "node:zlib";
 import dati from "../../genius-loci/indice.json" with { type: "json" };
 import corpusCifrato from "../genius-loci-dati/corpus.cifrato.json" with { type: "json" };
 import NASCOSTE from "../../genius-loci/comunita-nascoste.json" with { type: "json" };
-import { preparaIndice, cerca, capisci, cercaLetteratura, normalizza, radice, COMUNITA } from "../../genius-loci/cerca.mjs";
+import { preparaIndice, cerca, capisci, cercaLetteratura, terminiLetteratura, radiciTesto, normalizza, radice, COMUNITA } from "../../genius-loci/cerca.mjs";
 
 const env = (k, d) => (globalThis.Netlify?.env?.get?.(k) ?? process.env[k] ?? d);
 const num = (k, d) => { const v = parseInt(env(k, ""), 10); return Number.isFinite(v) && v > 0 ? v : d; };
@@ -99,7 +99,7 @@ Regole che non puoi mai violare:
    Scrivi i luoghi con la preposizione giusta: «in Salento», «in Puglia», «in Veneto», «a Valdobbiadene».
    Le esperienze vissute si raccontano al passato (passato prossimo: «hanno percorso», «hanno ascoltato»), anche se la scheda è scritta al presente; le proposte (idee ancora da provare) e i passi si scrivono al condizionale o come suggerimento («si potrebbe…», «potete…»).
    Dopo i passi, e SOLO quando servono, possono venire nell'ordine: il paragrafo «Dalla letteratura di riferimento:», la parte «Traguardi a cui può concorrere:» (regola 13) e nient'altro (l'invito della regola 15 lo aggiunge il sito).
-   Se tra le FONTI ci sono «LETTERATURA DI RIFERIMENTO», scrivi il paragrafo a parte «Dalla letteratura di riferimento:», dopo i passi (è dovuto se la domanda parla di salutogenesi, biofilia, lezioni all'aperto o natura). Ogni studio ha la riga «CITA COME: …»: nomina lo studio solo con quelle parole esatte (senza scrivere «CITA COME»), seguite dal suo segno [S…], all'inizio della frase, per esempio «Secondo Cognome e colleghi (2018) [S4], …». Non mettere il nome e il [S…] solo in fondo alla frase. Se tra le FONTI non c'è nessuna «LETTERATURA DI RIFERIMENTO», non scrivere il paragrafo «Dalla letteratura di riferimento:» e non nominare studi o autori scientifici che non compaiono nelle FONTI. Ogni frase parla di un solo studio: non attribuire mai a un autore ciò che dice un altro studio. Non aggiungere luoghi, numeri, età o dettagli dello studio che non sono scritti nella sua sintesi. Non mescolarle con il racconto né con i passi: lì vanno SOLO le esperienze delle comunità (UDA, aule, materiali del team) e, nei passi, le idee delle RIELABORAZIONI dei libri, mai frasi, dati o idee della letteratura. Se le FONTI contengono solo letteratura, ometti il racconto.
+   Se tra le FONTI ci sono «LETTERATURA DI RIFERIMENTO», scrivi il paragrafo a parte «Dalla letteratura di riferimento:», dopo i passi (è dovuto se la domanda parla di salutogenesi, biofilia, lezioni all'aperto o natura). Ogni studio ha la riga «CITA COME: …»: nomina lo studio solo con quelle parole esatte (senza scrivere «CITA COME»), seguite dal suo segno [S…], all'inizio della frase, per esempio «Secondo Cognome e colleghi (2018) [S4], …». Non mettere il nome e il [S…] solo in fondo alla frase. Se tra le FONTI non c'è nessuna «LETTERATURA DI RIFERIMENTO», non scrivere il paragrafo «Dalla letteratura di riferimento:» e non nominare studi o autori scientifici che non compaiono nelle FONTI. Ogni frase parla di un solo studio: non attribuire mai a un autore ciò che dice un altro studio. Non aggiungere luoghi, numeri, età o dettagli dello studio che non sono scritti nella sua sintesi. Non mescolarle con il racconto né con i passi: lì vanno SOLO le esperienze delle comunità (UDA, aule, materiali del team) e, nei passi, le idee delle RIELABORAZIONI dei libri, mai frasi, dati o idee della letteratura, e mai il paragrafo «Cosa serve a chi insegna» degli studi. I passi (nella forma del livello: «I passi:», «I passi per il tuo territorio:» o «Come vivere l'esperienza:») vanno scritti comunque, anche se tra le FONTI c'è letteratura: prendili SOLO dalla base pedagogica e dalle schede (METODO, MATERIALE DEL TEAM, RIELABORAZIONI, UDA), non dalla LETTERATURA DI RIFERIMENTO. Se le FONTI contengono solo letteratura, ometti il racconto.
    Non attribuire mai alle FONTI ciò che non c'è scritto.
 2. Sulle nostre comunità, scuole ed esperienze usa SOLO le FONTI: non inventare MAI docenti, date, nomi di scuole, prodotti, risultati o fatti attribuiti a loro. Se un dato nelle fonti è incerto o «da completare», dillo.
 3. Non inventare fatti specifici su luoghi che non conosci (nomi di parchi, fiumi, monumenti, associazioni, storia locale). Suggerisci invece COSA cercare o osservare: il torrente o il parco vicino alla scuola, un custode o un anziano del paese, l'archivio del comune, la biblioteca, il museo locale, le mappe storiche.
@@ -118,14 +118,14 @@ Regole che non puoi mai violare:
 16. GERARCHIA DELLE FONTI. Prima delle FONTI c'è la riga «LIVELLO DELLE FONTI»: rispettala.
    Livello 1 (UDA): racconta un'UDA o un'esperienza come riferimento SOLO se la sua classe (o età) e la sua disciplina coincidono davvero con quelle della domanda; altrimenti non raccontarla e non presentarla come esempio.
    Livello 2 (TERRITORIO + BASE CONDIVISA): nessuna UDA è adatta. Rispondi su DUE livelli, con questi due titoli e nient'altro (niente «Il racconto:», niente «I passi:», nessuna UDA). Le FONTI sono ricche: usale. Una risposta generica («fate un sopralluogo per la sicurezza», «portate il materiale», «osservate la natura», «rielaborate in classe») è sbagliata: ogni passo deve contenere almeno un dettaglio preciso preso dalle FONTI (un nome di luogo, una data, un numero, un fenomeno, una storia, una parola del posto, una tecnica, un materiale, una domanda guida).
-   «Come vivere l'esperienza:» — 2 o 3 passi numerati, al condizionale: il METODO, preso dalle fonti della base condivisa (RIELABORAZIONI dei libri di pedagogia e outdoor, MATERIALE DEL TEAM, METODO): tecniche e gesti concreti adatti all'età (per esempio stimare prima di misurare, fare grandi mappe di piccoli luoghi, il modello prima della mappa, il quaderno della natura, una domanda guida in cerchio, la mappa sonora, l'intervista a un anziano, il bastone del viaggio), solo se scritti nelle FONTI. Ogni passo finisce con il [S…] della fonte da cui viene. Uno dei passi dice come si chiude il ciclo dell'esperienza secondo il ciclo di Kolb all'aperto (il concetto torna fuori e cambia qualcosa: una guida, una mappa regalata, una nuova uscita), con il suo [S…]. Questa parte risponde a «COME?» (gesti, tecniche, tempi, che cosa fa l'insegnante) e cita SOLO fonti della base condivisa, MAI le fonti «TERRITORIO di …», le AULE o il libro km0; niente contenuti della disciplina né dati del luogo.
+   «Come vivere l'esperienza:» — 2 o 3 passi numerati, al condizionale: il METODO, preso dalle fonti della base condivisa (RIELABORAZIONI dei libri di pedagogia e outdoor, MATERIALE DEL TEAM, METODO): tecniche e gesti concreti adatti all'età (per esempio stimare prima di misurare, fare grandi mappe di piccoli luoghi, il modello prima della mappa, il quaderno della natura, una domanda guida in cerchio, la mappa sonora, l'intervista a un anziano, il bastone del viaggio), solo se scritti nelle FONTI. Ogni passo finisce con il [S…] della fonte da cui viene. Uno dei passi dice come si chiude il ciclo dell'esperienza secondo il ciclo di Kolb all'aperto, con le parole della fonte (per esempio il ciclo che si chiude sullo stesso luogo, con il ritmo del ritorno), con il suo [S…]. Questa parte risponde a «COME?» (gesti, tecniche, tempi, che cosa fa l'insegnante) e cita SOLO fonti della base condivisa, MAI le fonti «TERRITORIO di …», le AULE o il libro km0; niente contenuti della disciplina né dati del luogo.
    «Cosa si impara qui:» — 2 o 3 passi numerati, risponde a «CHE COSA?»: i CONTENUTI del luogo per la disciplina e la classe della domanda, presi dalle fonti «TERRITORIO di …», dalle AULE e dal libro km0, con i dettagli scritti lì (nomi, date, numeri, fenomeni, storie, domande). Ogni passo nomina il luogo con le parole delle FONTI e finisce con il [S…] di quella fonte. Se le FONTI raccontano che una classe ha già fatto qualcosa in quel luogo, puoi dirlo in una frase al passato con il suo [S…] («una quinta l'ha misurato: circa cento passi»), senza nomi di persone o di bambini. Le proposte restano al condizionale. Poi la riga «Traguardi a cui può concorrere:» con UNA sola riga «– [T…]», il codice più legato alla domanda (regola 13).
    Le due parti insieme stanno nelle 220 parole (i traguardi non contano). Non ripetere nella seconda parte ciò che hai detto nella prima.
    ESEMPIO DI STILE per il livello 2 (solo la FORMA: il luogo «X», l'età e le fonti sono finti, non usarne mai i contenuti):
      «Come vivere l'esperienza:
      1. A otto anni l'orizzonte è il quartiere: [un gesto di metodo preciso preso da una RIELABORAZIONE] [S6].
      2. [Una tecnica concreta, con il materiale e la domanda guida scritti nella fonte] [S7].
-     3. Chiudete il ciclo sullo stesso luogo: [che cosa torna fuori e che cosa cambia, dal ciclo di Kolb all'aperto] [S9].
+     3. Il criterio di qualità non è quante volte si esce. È quante volte il ciclo si chiude, sullo stesso luogo, con il ritmo del ritorno. [S9].
      Cosa si impara qui:
      1. Al ponte di X una seconda si è chiesta [la domanda scritta nella fonte] e ha scoperto [il fatto scritto nella fonte] [S2].
      2. Si potrebbe [attività della disciplina con i numeri, le date o i nomi del luogo scritti nella fonte] [S3].»
@@ -188,6 +188,46 @@ export function fontiMappe(ix, ixP, domanda, res, resP) {
     unisci(pri, resP, 4);
   }
   return { res: pub, resP: pri };
+}
+
+// Domande su uscite e «come vivere l'esperienza»: si aggiungono i brani della base con i gesti concreti (camminare, cerchio, silenzio, rientro), già nel corpus.
+export function temaDomanda(domanda) {
+  const q = normalizza(domanda);
+  const letteraturaQ = /\bletteratur|cosa dice la|studi di riferimento/.test(q);
+  const salutogen = /salutogen|stare bene|luogo dell|benesser|inclusiv/.test(q);
+  const apprend = !letteraturaQ && /lezion|apprend|aiutare i bambini|natura possono|all['’]aperto|all aperto|outdoor/.test(q);
+  const uscita = /uscita|uscite|come vivere|come fare un/.test(q);
+  return { salutogen, apprend, uscita, letteraturaQ };
+}
+const RE_TEMA_USCITA = /uscita|uscite|all['’]aperto|come vivere|salutogen|lezioni all|outdoor|luogo dell/i;
+export function fontiGestiUscita(ix, ixP, domanda, res, resP) {
+  if (!RE_TEMA_USCITA.test(domanda) || !ixP) return { res, resP };
+  const tema = temaDomanda(domanda);
+  const pri = { risultati: [...(resP?.risultati || [])] };
+  const volutiSal = [
+    [/monte lerno/i, "verso la prossima uscita apertura in cerchio meno cose silenzio"],
+    [/mappe educative di comunit/i, "mappe educative di comunità consegna oggi siamo nasi in silenzio"],
+    [/ciclo di Kolb/i, "ciclo di Kolb cosa cambia in pratica stesso luogo"],
+  ];
+  const volutiApp = [
+    [/ciclo di Kolb/i, "ciclo di Kolb cosa cambia in pratica disegnando costruendo dialogando stesso luogo"],
+    [/mapmaking|sense of place/i, "mapmaking grandi mappe di piccoli luoghi camminare"],
+    [/monte lerno/i, "verso la prossima uscita restituzione in classe"],
+    [/mappe educative di comunit/i, "mappe educative di comunità al rientro"],
+  ];
+  const voluti = tema.apprend && !tema.salutogen ? volutiApp : tema.salutogen && !tema.apprend ? volutiSal : [...volutiSal.slice(0, 2), ...volutiApp.slice(0, 2), volutiSal[2]];
+  const visti = new Set(), gesti = [];
+  const allinea = (re, q) => pri.risultati.find(x => re.test(x.titolo))
+    || (cerca(ixP, q, { max: 4, comunitaMorbida: true })?.risultati || []).find(x => re.test(x.titolo) && !nascosto(x));
+  for (const [re, q] of voluti) {
+    const r = allinea(re, q);
+    if (!r || visti.has(r.titolo)) continue;
+    visti.add(r.titolo);
+    gesti.push({ ...r, gestoUscita: true });
+  }
+  // in testa, così i brani operativi non restano fuori dal budget del contesto
+  pri.risultati = [...gesti, ...pri.risultati.filter(x => !visti.has(x.titolo))];
+  return { res, resP: pri };
 }
 
 function etichetta(r) {
@@ -327,11 +367,590 @@ export function separaLetteratura(testo, fonti = [], tuttiStudi = []) {
   return out.join("\n").replace(/\n{3,}/g, "\n\n").trim();
 }
 
+// --- Letteratura: il sito compone o completa il paragrafo con i soli brani recuperati ---
+const RE_BLOCCO_LETT = /^\[S(\d+)\] LETTERATURA DI RIFERIMENTO/;
+const RE_IDEA_STUDIO = /\b(salutogenes[ei]\w*|salutogenic\w*|biofili\w*|biophili\w*|sense of coherence|senso di coerenza|antonovsky)\b/i;
+export function blocchiLetteratura(ctxTesto = "") {
+  const m = new Map();
+  for (const b of String(ctxTesto).split("\n\n---\n\n")) {
+    const g = b.match(RE_BLOCCO_LETT); if (!g) continue;
+    (m.get(g[1]) || m.set(g[1], []).get(g[1])).push(b);
+  }
+  return m;
+}
+// Una o due frasi già scritte nella scheda (tesi, o la sezione più vicina alla domanda). Non si inventa niente.
+export function fraseStudio(blocchi, domanda = "") {
+  if (!blocchi?.length) return "";
+  const pulisci = b => String(b)
+    .replace(/^\[S\d+\][^\n]*/gm, "")
+    .replace(/^CITA COME:[^\n]*/gim, "")
+    .replace(/^Fonte:[^\n]*/gim, "")
+    .replace(/^Sezione:[^\n]*/gim, "")
+    .replace(/^Autore:[^\n]*/gim, "")
+    .replace(/Letteratura di riferimento\s+[—–-]\s+[^\n]+(?:\n|$)/gi, "")
+    .replace(/^(Tema del manifesto|Tesi centrale e metodo|Cosa serve a chi insegna|Limiti|Riferimento)\s*:\s*/gim, "")
+    .replace(/Domande a cui risponde:\s*(?:[^?]*\?\s*)+/gi, "")
+    .replace(/^Capitolo di manuale\s*\([^)]*\)\.\s*/i, "")
+    .replace(/\b(?:Temi|Punti del manifesto)\s*:[^.]*\.\s*/gi, "")
+    .replace(/\s+/g, " ").trim();
+  const corpo = b => pulisci(b);
+  const tesi = blocchi.filter(b => /tesi centrale/i.test(b));
+  const migliore = arr => [...arr].sort((a, b) => corpo(b).length - corpo(a).length)[0];
+  const origini = (terminiLetteratura(domanda).origini || []).filter(Boolean);
+  const score = b => {
+    const r = new Set(radiciTesto(corpo(b)));
+    return origini.reduce((n, t) => n + (r.has(t) ? 1 : 0), 0) + (/tesi centrale/i.test(b) ? 0.5 : 0);
+  };
+  const ordine = tesi.length ? [migliore(tesi), ...blocchi.filter(b => b !== migliore(tesi))] : [...blocchi].sort((a, b) => score(b) - score(a));
+  const peso = s => /\b(risultano|risulta|dimostrat|hanno dimostrato|mostr|miglior|critica|traduce|trovano|indicano|evidenzia|conclud|aumenta|riduce|promuov|sostengono|convergono|effetti più costanti|segnali positivi|danno ragione)\w*\b/i.test(s) ? 2
+    : /^(Nell[’']ambito|Studio di casi|Gli autori confrontano|Capitolo|Il gruppo|Revisione sistematica|Rassegna integrativa|Esperimento|Articolo empirico|Studio italiano)\b/i.test(s) ? 0 : 1;
+  const attaccaEtaScheda = (testo, body) => {
+    if (!testo || /\banni\b/i.test(testo)) return testo;
+    const m = String(body).match(/con\s+\d+\s+bambini(?:\s+\w+){0,10}\s+\([^)]*di fatto tra\s+\d+\s+e\s+\d+\s+anni\)/i)
+      || String(body).match(/di fatto tra\s+\d+\s+e\s+\d+\s+anni/i);
+    if (!m) return testo;
+    const incipit = m[0].replace(/^\p{Lu}/u, c => c.toLowerCase());
+    const resto = testo.replace(/^\p{Lu}(?!\p{Lu})/u, c => c.toLowerCase());
+    const unito = `${incipit}, ${resto}`;
+    return unito.length <= 360 ? unito : testo;
+  };
+  const estrai = body => {
+    const frasi = body.split(/(?<=[.!?])(?=\s+[A-ZÀ-Ý«“"])/).map(s => s.trim())
+      .map(s => s.replace(/^[–-]\s+/, ""))
+      .filter(s => s.length > 40 && !/^[a-zàèéìòù]/.test(s) && !/\?$/.test(s) && !/^DOI\b/i.test(s) && !/^CITA COME/i.test(s) && !/^(Temi|Punti del manifesto)\s*:/i.test(s) && !/^(Sostiene|Indica|Mostra|Dimostra|Rileva|Evidenzia|Conclude|Afferma|Trova)\b/.test(s));
+    const i = frasi.findIndex(s => peso(s) === 2);
+    const start = i >= 0 ? i : 0;
+    let testo = frasi[start] || "";
+    if (frasi[start + 1] && (testo + " " + frasi[start + 1]).length <= 280) testo = testo + " " + frasi[start + 1];
+    return attaccaEtaScheda(testo.replace(/^["«“]+|["»”]+$/g, "").trim(), body);
+  };
+  for (const scelto of ordine) {
+    const testo = estrai(corpo(scelto));
+    if (testo) return testo;
+  }
+  // se restano solo frasi che iniziano con un verbo («Sostiene il tempo…»), si prendono lo stesso: rigaStudio le rende grammaticali
+  const estraiLargo = body => {
+    const frasi = body.split(/(?<=[.!?])(?=\s+[A-ZÀ-Ý«“"])/).map(s => s.trim())
+      .map(s => s.replace(/^[–-]\s+/, ""))
+      .filter(s => s.length > 40 && !/^[a-zàèéìòù]/.test(s) && !/\?$/.test(s) && !/^DOI\b/i.test(s) && !/^(Temi|Punti del manifesto)\s*:/i.test(s));
+    return (frasi[0] || "").replace(/^["«“]+|["»”]+$/g, "").trim();
+  };
+  const reVerbAvvio = /^(Sostiene|Indica|Mostra|Dimostra|Rileva|Evidenzia|Conclude|Afferma|Trova)\b/;
+  for (const scelto of ordine) {
+    const testo = estraiLargo(corpo(scelto));
+    if (testo && !reVerbAvvio.test(testo)) return testo;
+  }
+  for (const scelto of ordine) {
+    const testo = estraiLargo(corpo(scelto));
+    if (testo) return testo;
+  }
+  return "";
+}
+export function rigaStudio(fonte, frase) {
+  if (!fonte?.cita || !frase) return "";
+  const seg = fonte.n ? ` [S${fonte.n}]` : "";
+  let corpo = frase.replace(/^\p{Lu}(?!\p{Lu})/u, c => c.toLowerCase());
+  corpo = corpo.replace(/^(?:lo studio\s+)?(sostiene|indica|mostra|dimostra|rileva|evidenzia|conclude|afferma|trova)(?:\s+che)?\s+/i, "");
+  if (!corpo) return "";
+  return `Secondo ${fonte.cita}${seg}, ${corpo}`.replace(/\s+/g, " ").replace(/\s+([.,;:!?])/g, "$1");
+}
+const RE_SECONDO_VERBO = /Secondo\s+[^.\n]+?(?:\s*\[S\d+\])?,\s*(sostiene|indica|mostra|dimostra|rileva|evidenzia|conclude|afferma|trova)\b/i;
+const RE_DOPPIO_PARTICIPIO = /\b(hanno|ha)\s+\w+(?:to|so|ste|ti|te)\s+quasi\s+\w+(?:to|so|ste|ti|te)\b/i;
+export function parafrasiRotta(s) {
+  return RE_SECONDO_VERBO.test(s) || RE_DOPPIO_PARTICIPIO.test(s) || /ridotto quasi dimezzat/i.test(s)
+    || /\bhanno verificato\b/i.test(s) || /più pronti a concentrarsi/i.test(s);
+}
+export function etaFuoriFonte(s, blocchi = []) {
+  const src = ` ${normalizza(blocchi.join(" "))} `;
+  const f = ` ${normalizza(s)} `;
+  for (const [inFrase, inFonte] of [[/prescolar/, /prescolar/], [/\bnido\b/, /\bnido\b/], [/infanzia/, /infanzia/]]) {
+    if (inFrase.test(f) && !inFonte.test(src)) return true;
+  }
+  for (const m of String(s).matchAll(/\b(\d+)\s*(?:[-–]|e)\s*(\d+)\s*anni\b/gi)) {
+    if (!new RegExp(`\\b${m[1]}\\b`).test(src) || !new RegExp(`\\b${m[2]}\\b`).test(src)) return true;
+  }
+  return false;
+}
+export function rigaLetteraturaOk(s, blocchi = []) {
+  if (parafrasiRotta(s) || etaFuoriFonte(s, blocchi)) return false;
+  const corpo = String(s).replace(/Secondo[^,]+,\s*/, "").replace(/\[S\d+\]/g, "");
+  const togliDomande = x => String(x || "").replace(/Domande a cui risponde:\s*(?:[^?]*\?\s*)+/gi, " ");
+  if (blocchi.length) {
+    const b = (blocchi || []).map(togliDomande).join(" ");
+    const parti = corpo.split(/[:;.]/).map(x => x.trim()).filter(x => x.split(/\s+/).length >= 6);
+    const okParti = parti.length ? parti.every(p => trattoNelBrano(p, b)) : trattoNelBrano(corpo, b);
+    if (!okParti) return false;
+  }
+  const r = radiciTesto(corpo).filter(w => w.length >= 5);
+  if (!r.length) return true;
+  const src = new Set((blocchi || []).map(togliDomande).flatMap(b => radiciTesto(b).filter(w => w.length >= 5)));
+  return r.filter(w => src.has(w)).length / r.length >= 0.4;
+}
+function sovrapposizioneTesto(riga, blocco) {
+  const r = radiciTesto(String(riga).replace(/\[S\d+\]/g, "")).filter(w => w.length >= 5);
+  if (!r.length) return 0;
+  const s = new Set(radiciTesto(blocco).filter(w => w.length >= 5));
+  return r.filter(w => s.has(w)).length / Math.max(Math.min(r.length, 12), 1);
+}
+// Parole troppo comuni per decidere se un dettaglio del passo è davvero nel brano.
+const STOP_DETTAGLIO = new Set(["bambin","bambino","luog","class","prima","dopo","ogni","anch","quest","fatt","insieme","esperienz","insegn","alunn","scuol","temp","volt","part","mod","cos","esser","aver","poter","dover","star","vers","allor","quind","quand","com","perch","dell","nell","dall","sull","quell","ancor","molt","poch","tutt","altr","loro","cosa","fare","avere","esser","anche","nella","nello","delle","della","degli","questa","questo","quella","quello","portat","aiut","solo","stess","far","fate","fat","per","con","una","uno","degli","delle","definir","organizz","indic"]);
+function steliDettaglio(s) {
+  return radiciTesto(String(s).replace(/\[S\d+\]/g, "")).filter(w => w.length >= 4 && !STOP_DETTAGLIO.has(w));
+}
+function steloInFonte(st, srcSet, srcList) {
+  if (!st || st.length < 4) return true;
+  if (srcSet.has(st)) return true;
+  for (const s of srcList) {
+    if (s.length >= 5 && (s.startsWith(st) || st.startsWith(s) || s.slice(0, 6) === st.slice(0, 6))) return true;
+  }
+  return false;
+}
+function assentiIn(s, blocco) {
+  const lista = radiciTesto(blocco);
+  const src = new Set(lista);
+  return steliDettaglio(s).filter(w => !steloInFonte(w, src, lista));
+}
+function pulisciFrasePasso(s) {
+  let t = String(s || "").replace(/\s+/g, " ").replace(/\s+([.,;:!?])/g, "$1").replace(/,\s*;/g, ";").replace(/:\s*;/g, ":").replace(/,\s*\./g, ".").replace(/\s*,\s*,/g, ", ").replace(/(?:\s+e)+\s+e\s+/g, " e ").replace(/\s+e\s*$/, "").replace(/^\s*e\s+/, "").trim();
+  t = t.replace(/^[a-zà-ý]/, c => c.toUpperCase());
+  if (t && !/[.!?»”]$/.test(t)) t += ".";
+  return t;
+}
+function togliParoleAssenti(testo, blocco) {
+  const lista = radiciTesto(blocco), src = new Set(lista);
+  const toks = String(testo).split(/(\s+|[.,;:!?«»“”()—–-]+)/);
+  const AGG = /^(piccoli|piccole|piccolo|piccola|grandi|grande|nuovo|nuova|nuovi|nuove)$/i;
+  const out = [];
+  for (let i = 0; i < toks.length; i++) {
+    const w = toks[i];
+    if (!/[A-Za-zÀ-ý]/.test(w)) { out.push(w); continue; }
+    const st = (radice(normalizza(w)) || radice(w.toLowerCase()));
+    if (st.length >= 4 && !STOP_DETTAGLIO.has(st) && !steloInFonte(st, src, lista)) {
+      if (out.length && /^\s+$/.test(out[out.length - 1] || "")) out.pop();
+      if (out.length && AGG.test((out[out.length - 1] || "").trim())) {
+        out.pop();
+        if (out.length && /^\s+$/.test(out[out.length - 1] || "")) out.pop();
+      }
+      continue;
+    }
+    out.push(w);
+  }
+  return out.join("").replace(/\s+/g, " ").replace(/\s+([.,;:!?])/g, "$1").replace(/\(\s*\)/g, "").replace(/\be\s+e\b/g, "e").replace(/\s*,\s*\./g, ".").replace(/^\s*e\s+/, "").trim();
+}
+function trattoNelBrano(frase, blocco) {
+  const pulisci = s => normalizza(s).replace(/\s+/g, " ").trim();
+  const f = pulisci(frase), b = pulisci(blocco);
+  if (!f || !b) return false;
+  if (b.includes(f)) return true;
+  const w = f.split(" ").filter(Boolean);
+  const n = Math.min(8, w.length);
+  if (n < 6) return false;
+  for (let i = 0; i <= w.length - n; i++) if (b.includes(w.slice(i, i + n).join(" "))) return true;
+  return false;
+}
+// Tiene solo i pezzi del passo i cui dettagli stanno nel brano; toglie mescolanze e aggiunte. Null se il gesto non c'è.
+export function allineaFraseAlBrano(pulita, blocco) {
+  if (!pulita || RE_LUOGO_ALTRO.test(pulita)) return null;
+  if (!assentiIn(pulita, blocco).length) {
+    const t0 = pulisciFrasePasso(pulita);
+    return t0 && trattoNelBrano(t0, blocco) ? t0 : null;
+  }
+  const prima = steliDettaglio(pulita);
+  // spezza in proposizioni senza tagliare le parentesi
+  const parti = [];
+  let buf = "", depth = 0;
+  const chars = [...pulita];
+  const provaSplit = i => {
+    if (depth !== 0) return 0;
+    const rest = pulita.slice(i);
+    const m = rest.match(/^(\s*;\s*|\s*,\s+con\s+(?=l['’]|il |la |un |una |gli |i |le )|\s+e\s+(?=(?:piccoli|piccole|un|una|uno|dei|degli|delle|alcuni|anche|senza)\b)|\s+e\s+(?=[A-Za-zÀ-ý]+(?:ate|ete|ite|ono)\b))/);
+    return m ? m[0].length : 0;
+  };
+  for (let i = 0; i < pulita.length; ) {
+    const ch = pulita[i];
+    if (ch === "(") depth++;
+    if (ch === ")") depth = Math.max(0, depth - 1);
+    const n = provaSplit(i);
+    if (n) { if (buf.trim()) parti.push(buf.trim()); buf = ""; i += n; continue; }
+    buf += ch; i++;
+  }
+  if (buf.trim()) parti.push(buf.trim());
+  const tenute = [];
+  for (const p of (parti.length ? parti : [pulita])) {
+    if (!assentiIn(p, blocco).length) { tenute.push(p); continue; }
+    const ridotto = togliParoleAssenti(p, blocco);
+    if (!sanoRidotto(ridotto, p, blocco)) continue;
+    tenute.push(ridotto.replace(/\.$/, ""));
+  }
+  if (!tenute.length) {
+    const ridotto = togliParoleAssenti(pulita, blocco);
+    if (!sanoRidotto(ridotto, pulita, blocco) || ridotto.length < 40 || assentiIn(ridotto, blocco).length) return null;
+    const t0 = pulisciFrasePasso(ridotto);
+    return t0 && trattoNelBrano(t0, blocco) ? t0 : null;
+  }
+  const sep = /;/.test(pulita) ? "; " : " e ";
+  const t = pulisciFrasePasso(tenute.join(sep));
+  if (!t || t.length < 40 || assentiIn(t, blocco).length || !sanoRidotto(t, pulita, blocco, false) || !trattoNelBrano(t, blocco)) return null;
+  return t;
+}
+function sanoRidotto(ridotto, originale, blocco, checkRatio = true) {
+  if (!ridotto || ridotto.length < 28) return false;
+  if (/\b((un|una|il)\s+per|fate un\s+per|per ciò che)\b/i.test(ridotto)) return false;
+  if (/\b(al|allo|alla|dal|del|della|di|con|per|in)\s+(fate|fa|per|con|di|e)\b/i.test(ridotto)) return false;
+  if (/\b(un|una|il|la|lo|i|le|di|per|con|del|della|senza)\s*$/i.test(ridotto.replace(/\.$/, ""))) return false;
+  if (!/\b[A-Za-zÀ-ý]{4,}(?:are|ere|ire|ate|ete|ite|ono|iamo|arsi|ersi)\b/i.test(ridotto)) return false;
+  if (checkRatio && blocco) {
+    const attesi = steliDettaglio(originale).length - assentiIn(originale, blocco).length;
+    const dopo = steliDettaglio(ridotto).length;
+    if (attesi > 0 && dopo < attesi * 0.7) return false;
+  }
+  return true;
+}
+function eFonteMetodo(n, fonti) {
+  const f = fonti.find(x => String(x.n) === String(n));
+  return /^(metodo|team|rielaborato)$/.test(f?.tipo_fonte || f?.tipo || "");
+}
+// Un passo resta solo se ogni gesto e ogni dettaglio sono nel brano della fonte [S]. Altrimenti si toglie il dettaglio, o il passo.
+export function sostieniPasso(riga, ctxTesto = "", fonti = []) {
+  if (!/^\s*\d+[.)]\s/.test(riga) && !riga.trim()) return riga;
+  const vietati = new Set(fonti.filter(f => f?.lett || f?.tipo === "normativa").map(f => String(f.n)));
+  const perN = new Map();
+  for (const b of String(ctxTesto).split("\n\n---\n\n")) {
+    const n = (b.match(/^\[S(\d+)\]/) || [])[1];
+    if (!n || vietati.has(n) || /INDICAZIONI NAZIONALI|LETTERATURA DI RIFERIMENTO/.test(b)) continue;
+    const pezzi = String(b).split(/\n(?=Sezione:\s)/);
+    perN.set(n, [...(perN.get(n) || []), ...(pezzi.length > 1 ? pezzi : [b])]);
+  }
+  const pulita = riga.replace(/^\s*\d+[.)]\s*/, "").replace(/\[S\d+\]/g, "").trim();
+  if (pulita.length < 40 || RE_LUOGO_ALTRO.test(pulita)) return null;
+  // i dettagli di un'UDA (Marziano, un altro luogo) non vanno attribuiti alle schede di metodo
+  for (const [n] of [...perN]) {
+    const f = fonti.find(x => String(x.n) === String(n));
+    if (f?.tipo === "uda" || f?.lett || f?.tipo === "normativa") perN.delete(n);
+  }
+  const allineati = [];
+  for (const [n, blocchi] of perN) {
+    for (const b of blocchi) {
+      const frase = allineaFraseAlBrano(pulita, b);
+      if (!frase) continue;
+      allineati.push({ n, frase, metodo: eFonteMetodo(n, fonti), lung: frase.length });
+    }
+  }
+  if (!allineati.length) return null;
+  allineati.sort((a, b) => (b.metodo - a.metodo) || (b.lung - a.lung));
+  const scelto = allineati.find(x => x.metodo) || allineati[0];
+  return `1. ${scelto.frase.replace(/\s*\[S\d+\]/g, "").trim()} [S${scelto.n}]`;
+}
+function parladiStudio(riga, fontiLett) {
+  return /\[S\d+\]/.test(riga) && fontiLett.some(f => new RegExp(`\\[S${f.n}\\]`).test(riga))
+    || fontiLett.some(l => l.cita && riga.includes(l.cita.split(" (")[0]));
+}
+function sovrapponeStudio(riga, blocchi) {
+  const r = radiciTesto(riga).filter(w => w.length >= 5);
+  const setR = new Set(r);
+  let max = 0;
+  for (const lista of blocchi.values()) for (const b of lista) {
+    const s = radiciTesto(b).filter(w => w.length >= 5);
+    const hit = s.filter(w => setR.has(w)).length;
+    if (s.length) max = Math.max(max, hit / Math.max(Math.min(r.length, 12), 1));
+  }
+  if (max >= 0.55) return true;
+  // formule tipiche di «Cosa serve a chi insegna», anche se la sovrapposizione delle radici resta sotto soglia
+  return /\b(tre domande della salutogenes\w*|ci stanno a cuore|senso di coerenza|possibilità di scegliere|altezza,\s*peso,\s*accesso|gestibilità dello spazio|più di una scelta buona|usare in autonomia|hanno senso per i bambini|si capisce come muoversi|angoli? tranquill|a portata di mano|parole chiare e prevedibili|ridurre l[\'’]incertezza)\b/i.test(riga);
+}
+// Passi di «Come vivere l'esperienza» presi solo dalle FONTI non-letteratura già recuperate. Non si inventa niente.
+const RE_LUOGO_ALTRO = /\b(botrugno|valdobbiadene|conegliano|siracusa|ostia|pordenone|cotswolds|stourbridge|sheffield|nailsworth|indianapolis|brisbane|marziano|lerno|budduso|buddusò|pattada|forestas|testuggin\w*|goceano)\b/i;
+export function passiDallaBase(ctxTesto = "", fonti = [], domanda = "", quanti = 3) {
+  const vietati = new Set(fonti.filter(f => f?.lett || f?.tipo === "normativa").map(f => String(f.n)));
+  const tipoDi = n => fonti.find(f => String(f.n) === String(n));
+  const pulisci = b => String(b)
+    .replace(/^\[S\d+\][^\n]*/gm, "")
+    .replace(/^Sezione:[^\n]*/gim, "")
+    .replace(/^(VISSUTA|ATTENZIONE|Fonte|CITA COME|Autore):[^\n]*/gim, "")
+    .replace(/^\(\d+:\d+\)\s*/gm, "")
+    .replace(/^[A-ZÀ-Ý][A-ZÀ-Ý0-9 ,''’\-–]{5,}$/gm, "")
+    .replace(/\s+/g, " ").trim();
+  const origini = (terminiLetteratura(domanda).origini || []).filter(t => t.length >= 4);
+  const pesaTipo = f => /^(metodo|team)$/.test(f?.tipo_fonte || f?.tipo || "") ? 3 : (f?.tipo_fonte || f?.tipo) === "rielaborato" ? 1 : 0;
+  const tema = temaDomanda(domanda);
+  const principio = s => /approccio salutogenico|chi sei tu|senza concettualizzare|teorizza senza sporcarsi|fatti isolati|densità è nemica|nemica della profondità|meno cose,\s*vissute più piene/i.test(s);
+  const operativo0 = s => /\b(cammin|prima si esce|si attivano i sensi|in silenzio|consegna|quadern|al rientro|stesso luogo|ritmo del ritorno|cerchio|restituzione in classe|materiali poveri|annusa|ascolta, si tocca|prima di partire|prima di disegnare|camminare, non correre|disegnando|costruendo|dialogando|mappe grandi|piccoli luoghi|spazio al silenzio|apertura in cerchio|meno cose|raccolgono in classe)\w*\b/i.test(s);
+  const operativo = s => operativo0(s) && !principio(s);
+  const delTema = s => !principio(s) && ((tema.salutogen && /cerchio|in silenzio|meno cose|spazio al silenzio|consegna|oggi siamo nasi|stesso luogo|ritmo del ritorno|briefing/i.test(s))
+    || (tema.apprend && /restituzione in classe|raccolgono in classe|disegnando|costruendo|dialogando|mappe grandi|piccoli luoghi|camminare, non correre/i.test(s))
+    || ((tema.uscita && !tema.apprend && !tema.salutogen) && operativo(s)));
+  const metodo = s => operativo(s) || /\b(indagine|survey|ciclo|corpo|mappa|esplor|contatto|tradizioni|movimento|gioco fisico|genius loci)\w*\b/i.test(s);
+  const scarta = s => /^(Quindi|Però|Ma|Infatti|Così|Poi|Anche|Questo|Questa|Questi|Queste|Lui|Lei|Io|Noi|Tesi di fondo)\b/i.test(s)
+    || /rimandare al libro|il mio amico|tutto quello che vi dicevo/i.test(s)
+    || RE_LUOGO_ALTRO.test(s)
+    || !/[.!?»”]$/.test(s) || /^[A-ZÀ-Ý][^.]{0,80}?\s+[A-ZÀ-Ý][a-zà-ý]/.test(s);
+  const candidati = [];
+  for (const b of String(ctxTesto).split("\n\n---\n\n")) {
+    const n = (b.match(/^\[S(\d+)\]/) || [])[1];
+    if (!n || vietati.has(n) || /INDICAZIONI NAZIONALI|LETTERATURA DI RIFERIMENTO/.test(b)) continue;
+    if (/rimandare al libro originale/i.test(b)) continue;
+    const f = tipoDi(n);
+    const body = pulisci(b)
+      .replace(/\.\s+(\d{1,2})\s+(?=[A-ZÀ-Ý])/g, ". ")
+      .replace(/([a-zà-ý])\s+(\d{1,2})\s+(?=[A-ZÀ-Ý])/g, "$1. ")
+      .replace(/\b(Prima si esce|Apertura in cerchio|Restituzione in classe|Come si fa|Cosa serve|Briefing prima dell['’]uscita|Meno cose, più tempo)\s+(?=[A-ZÀ-Ý«“])/gi, "$1. ");
+    const grezze = body.split(/(?<=[.!?])(?=\s+[A-ZÀ-Ý«“"])/).map(s => s.trim())
+      .map(s => s.replace(/^[–-]\s+/, ""))
+      .map(s => {
+        const m = s.match(/^([\s\S]*[.!?»”])\s+[a-zà-ý]/);
+        if (!m) return s;
+        if (/\([^)]*$/.test(m[1]) || /\bes\.$/i.test(m[1])) return s;
+        return m[1];
+      });
+    const preFusi = [];
+    for (let i = 0; i < grezze.length; i++) {
+      const nxt = grezze[i + 1];
+      if (nxt && /^(Apertura in cerchio|Restituzione in classe|Meno cose, più tempo|Briefing congiunto)\.?$/i.test(grezze[i]) && (grezze[i] + " " + nxt).length < 320) {
+        const testa = grezze[i].replace(/[.]+$/, "");
+        preFusi.push(`${testa}. ${nxt}`);
+        i++;
+      } else preFusi.push(grezze[i]);
+    }
+    const pulisciLuogo = s => s.replace(/\([^)]*(?:testuggin|forestas|budduso|buddusò|lerno|pattada)[^)]*\)/gi, "").replace(/\s*scuola[–-]Forestas/gi, "scuola").replace(/\s+,/g, ",").replace(/\s+/g, " ").trim();
+    const frasi = preFusi.map(pulisciLuogo).filter(s => s.length > 40 && s.length < 260 && !/^[a-zàèéìòù]/.test(s) && !/\?$/.test(s) && !scarta(s));
+    const fusi = [];
+    for (let i = 0; i < frasi.length; i++) {
+      const nxt = frasi[i + 1];
+      if (nxt && /^(È|E)\s/.test(nxt) && (frasi[i] + " " + nxt).length < 280) { fusi.push(frasi[i] + " " + nxt); i++; }
+      else fusi.push(frasi[i]);
+    }
+    const extra = [];
+    if (/fare grandi mappe di piccoli luoghi/i.test(body)) extra.push("Fare grandi mappe di piccoli luoghi.");
+    const cerchioF = fusi.find(s => /apertura in cerchio|rito d['’]ingresso|patto del bastone/i.test(s) && !RE_LUOGO_ALTRO.test(s));
+    const menoF = fusi.find(s => /meno cose, più tempo|spazio al silenzio/i.test(s) && !RE_LUOGO_ALTRO.test(s) && !/vissute più piene/i.test(s));
+    if (cerchioF && menoF && cerchioF !== menoF) {
+      const fuso = `${cerchioF.replace(/[.]+$/, "")}. ${menoF}`;
+      if (fuso.length < 360) extra.push(fuso);
+    }
+    for (const s0 of [...fusi, ...extra]) {
+      let s = s0.replace(/\([^)]*(?:testuggin|forestas|budduso|buddusò|lerno|pattada)[^)]*\)/gi, "").replace(/\s*scuola[–-]Forestas/gi, "scuola").replace(/\s+/g, " ").trim();
+      if (RE_LUOGO_ALTRO.test(s)) continue;
+      if (!metodo(s) && !delTema(s) && pesaTipo(f) < 3) continue;
+      const hit = origini.reduce((n, t0) => n + (radiciTesto(s).includes(t0) ? 1 : 0), 0);
+      const score = pesaTipo(f) + hit + (delTema(s) ? 8 : 0) + (operativo(s) ? 6 : metodo(s) ? 3 : 0) - (principio(s) ? 5 : 0) + (/fare grandi mappe di piccoli luoghi/i.test(s) ? 5 : 0) + ((/\bcerchio\b/i.test(s) && /spazio al silenzio|meno cose, più tempo/i.test(s)) ? 6 : 0);
+      if (score < 4) continue;
+      candidati.push({ n, score, operativo: operativo(s) || delTema(s), s: s.replace(/^["«“]+|["»”]+$/g, "").trim() });
+    }
+  }
+  candidati.sort((a, b) => (b.operativo - a.operativo) || (b.score - a.score));
+  const volteN = {}, usatiT = new Set(), out = [];
+  let nPrincipi = 0;
+  for (const c of candidati) {
+    if (usatiT.has(c.s.slice(0, 50))) continue;
+    const gia = volteN[c.n] || 0;
+    const maxStesso = (tema.salutogen || (tema.uscita && !tema.apprend)) ? 1 : (c.operativo ? 2 : 1);
+    if (gia >= maxStesso) continue;
+    if (!c.operativo) {
+      if (nPrincipi >= 1 || out.length) continue;
+      nPrincipi++;
+    }
+    volteN[c.n] = gia + 1; usatiT.add(c.s.slice(0, 50));
+    out.push(`${out.length + 1}. ${c.s} [S${c.n}]`);
+    if (out.length >= quanti) break;
+  }
+  const pinRitorno = tema.salutogen || (tema.uscita && !tema.apprend);
+  const rit = pinRitorno ? fraseRitornoLuogo(ctxTesto, fonti) : null;
+  if (rit && !out.some(s => /stesso luogo|ritmo del ritorno/i.test(s))) {
+    const riga = `${rit.s} [S${rit.n}]`;
+    if (out.length >= quanti) out[out.length - 1] = riga;
+    else out.push(riga);
+    out.forEach((s, i) => { out[i] = s.replace(/^\s*\d+[.)]\s*/, `${i + 1}. `); });
+  }
+  return out;
+}
+export function fraseRitornoLuogo(ctxTesto = "", fonti = []) {
+  const vietati = new Set(fonti.filter(f => f?.lett || f?.tipo === "normativa" || f?.tipo === "uda").map(f => String(f.n)));
+  const re = /stesso luogo|ritmo del ritorno/i;
+  let best = null;
+  for (const b of String(ctxTesto).split("\n\n---\n\n")) {
+    const n = (b.match(/^\[S(\d+)\]/) || [])[1];
+    if (!n || vietati.has(n)) continue;
+    const testo = b.replace(/^\[S\d+\][^\n]*/gm, " ").replace(/\s+/g, " ");
+    const m = testo.match(/Il criterio di qualità non è quante volte si esce\.\s*È quante volte il ciclo si chiude, sullo stesso luogo, con il ritmo del ritorno\./);
+    const s = (m && m[0]) || [...testo.matchAll(/[^.!?]*?(?:stesso luogo|ritmo del ritorno)[^.!?]*[.!?]/gi)].map(x => x[0].trim()).find(x => x.length > 40 && x.length < 260 && !RE_LUOGO_ALTRO.test(x));
+    if (s && !assentiIn(s, b).length) best = { n, s: s.replace(/^["«“]+|["»”]+$/g, "").trim() };
+  }
+  return best;
+}
+function preferenzaPasso(s, domanda = "") {
+  const tema = temaDomanda(domanda);
+  let v = 0;
+  const pinRit = tema.salutogen || (tema.uscita && !tema.apprend);
+  if (/stesso luogo|ritmo del ritorno/i.test(s)) v += pinRit ? 80 : 10;
+  if (/densità è nemica|nemica della profondità|meno cose,\s*vissute più piene|approccio salutogenico|chi sei tu|senza concettualizzare/i.test(s)) v -= 40;
+  if (tema.salutogen) {
+    if (/\bcerchio\b/i.test(s) && /spazio al silenzio|meno cose, più tempo/i.test(s)) v += 70;
+    else if (/\bcerchio\b|spazio al silenzio|meno cose, più tempo|in silenzio|consegna|siamo nasi|briefing/i.test(s)) v += 50;
+  }
+  if (tema.apprend) {
+    if (/restituzione in classe|raccolgono in classe|disegnando|costruendo|dialogando|mappe grandi|piccoli luoghi|camminare, non correre/i.test(s)) v += 50;
+  }
+  if (!tema.salutogen && !tema.apprend) {
+    if (/in silenzio|siamo nasi|solo senso|un senso/i.test(s)) v += 50;
+    if (/quadern|al rientro|sulla mappa/i.test(s)) v += 40;
+    if (/\bcerchio\b/i.test(s)) v += 35;
+    if (/briefing/i.test(s)) v += 30;
+    if (/cammin/i.test(s)) v += 25;
+  }
+  return v;
+}
+export function limitaPassiVivere(righe, ctxTesto = "", fonti = [], max = 3, domanda = "") {
+  const isStep = r => /^\s*\d+[.)]\s/.test(r);
+  const altri = [];
+  let steps = [];
+  for (const r of righe || []) {
+    if (isStep(r)) steps.push(r);
+    else if (/\[S\d+\]/.test(r) || /stesso luogo|ritmo del ritorno/i.test(r)) steps.push(`0. ${r.trim()}`);
+    else if (r.trim()) altri.push(r);
+  }
+  const tema = temaDomanda(domanda);
+  const pinRit = tema.salutogen || (tema.uscita && !tema.apprend);
+  const rit = pinRit ? fraseRitornoLuogo(ctxTesto, fonti) : null;
+  if (rit && !steps.some(r => /stesso luogo|ritmo del ritorno/i.test(r))) {
+    steps.push(`0. ${rit.s} [S${rit.n}]`);
+  }
+  const vistiP = new Set();
+  steps = steps.filter(r => {
+    const k = r.replace(/^\s*\d+[.)]\s*/, "").replace(/\[S\d+\]/g, "").trim().slice(0, 80);
+    if (vistiP.has(k)) return false;
+    vistiP.add(k);
+    return true;
+  });
+  // il ritorno di Kolb non è fisso: nelle domande solo sull'apprendimento si preferisce un altro gesto
+  if (!pinRit) steps = steps.filter(r => !/stesso luogo|ritmo del ritorno/i.test(r));
+  if (steps.length > max) {
+    const scored = steps.map((r, i) => ({ r, i, v: preferenzaPasso(r, domanda), rit: /stesso luogo|ritmo del ritorno/i.test(r) }));
+    scored.sort((a, b) => (b.v - a.v) || (a.i - b.i));
+    const keep = scored.slice(0, max);
+    keep.sort((a, b) => (a.rit - b.rit) || (a.i - b.i)); // ritorno in fondo, se c'è
+    steps = keep.map(x => x.r);
+  } else {
+    steps.sort((a, b) => (/stesso luogo|ritmo del ritorno/i.test(a) - /stesso luogo|ritmo del ritorno/i.test(b)) || 0);
+  }
+  return [...altri, ...steps.map((r, i) => r.replace(/^\s*\d+[.)]\s*/, `${i + 1}. `))];
+}
+// Se small non apre il paragrafo, il sito lo scrive dai brani recuperati. Toglie dai passi le idee degli studi senza [S].
+export function assicuraLetteratura(testo, fonti = [], ctxTesto = "", domanda = "") {
+  const lett = fonti.filter(f => f?.lett && f.cita);
+  if (!lett.length) return testo;
+  const perS = blocchiLetteratura(ctxTesto);
+  const parti = []; let cur = { tit: null, righe: [] }; parti.push(cur);
+  for (const riga of String(testo || "").split("\n")) {
+    const m = riga.match(RE_TITOLO);
+    if (m) { cur = { tit: chiaveTitolo(m[1]), righe: [] }; parti.push(cur); const r = riga.slice(m[0].length); if (r.trim()) cur.righe.push(r); }
+    else cur.righe.push(riga);
+  }
+  const PARTI_METODO = new Set(["come vivere l'esperienza", "cosa si impara qui", "i passi", "i passi per il tuo territorio", "il racconto", "un'esperienza che può ispirarti"]);
+  let tolti = 0;
+  const tienePasso = r => {
+    if (!r.trim() || /^\s*\d+[.)]\s*$/.test(r)) return r;
+    // un passo che copia lo studio si toglie intero (la parte pedagogica, se manca, arriva dalla base)
+    if (parladiStudio(r, lett) || sovrapponeStudio(r, perS)) return null;
+    return r;
+  };
+  for (const p of parti) if (PARTI_METODO.has(p.tit)) p.righe = p.righe.map(r => {
+    if (p.tit && (PARTI_PASSI.has(p.tit) || p.tit === "il racconto" || p.tit === "un'esperienza che può ispirarti")) {
+      const v = tienePasso(r);
+      if (v == null) { if (/^\s*\d+[.)]\s/.test(r)) tolti++; return ""; }
+      if (v !== r && /^\s*\d+[.)]\s/.test(r)) { /* tenuto in parte */ }
+      return v;
+    }
+    return r;
+  }).filter(r => r !== "");
+  // rinumera i passi restanti
+  for (const p of parti) if (PARTI_PASSI.has(p.tit)) {
+    let k = 0;
+    p.righe = p.righe.map(r => /^\s*\d+[.)]\s/.test(r) ? r.replace(/^\s*\d+[.)]\s*/, () => `${++k}. `) : r);
+  }
+  const titPassiVivere = new Set(["come vivere l'esperienza", "i passi", "i passi per il tuo territorio"]);
+  const chiedeComeVivere = /come rendere|come vivere l['’]esperienza|come fare un['’]?uscita|salutogen/i.test(domanda);
+  const temaPassi = temaDomanda(domanda);
+  if (temaPassi.letteraturaQ) {
+    for (const p of parti) if (titPassiVivere.has(p.tit)) p.righe = [];
+  } else if (parti.some(p => titPassiVivere.has(p.tit)) || chiedeComeVivere || temaPassi.apprend || temaPassi.salutogen || temaPassi.uscita) {
+    for (const p of parti) if (titPassiVivere.has(p.tit)) {
+      p.righe = p.righe.map(r => /^\s*\d+[.)]\s/.test(r) ? (sostieniPasso(r, ctxTesto, fonti) || "") : r).filter(r => r !== "");
+    }
+    const nuovi = passiDallaBase(ctxTesto, fonti, domanda, 3);
+    const vuolePassi = chiedeComeVivere || temaPassi.apprend || temaPassi.salutogen || temaPassi.uscita;
+    if (nuovi.length && vuolePassi) {
+      let pv = parti.find(p => titPassiVivere.has(p.tit));
+      if (!pv) {
+        pv = { tit: "come vivere l'esperienza", righe: [] };
+        const k = parti.findLastIndex(p => p.tit === "il racconto" || p.tit === "un'esperienza che può ispirarti");
+        const iLett = parti.findIndex(p => p.tit === "dalla letteratura di riferimento");
+        parti.splice(k >= 0 ? k + 1 : (iLett >= 0 ? iLett : 1), 0, pv);
+      } else if (chiedeComeVivere && !pv.righe.some(r => /^\s*\d+[.)]\s/.test(r))) pv.tit = "come vivere l'esperienza";
+      const isStep = r => /^\s*\d+[.)]\s/.test(r);
+      const testiGia = new Set(pv.righe.filter(isStep).map(r => r.replace(/^\s*\d+[.)]\s*/, "").replace(/\[S\d+\]/g, "").trim().slice(0, 50)));
+      for (const r of nuovi) {
+        const t0 = r.replace(/^\s*\d+[.)]\s*/, "").replace(/\[S\d+\]/g, "").trim().slice(0, 50);
+        if (t0 && ![...testiGia].some(g => g === t0 || g.slice(0, 30) === t0.slice(0, 30))) { pv.righe.push(r); testiGia.add(t0); }
+      }
+    }
+    for (const p of parti) if (titPassiVivere.has(p.tit)) p.righe = limitaPassiVivere(p.righe, ctxTesto, fonti, 3, domanda);
+  }
+  let pl = parti.find(p => p.tit === "dalla letteratura di riferimento");
+  if (!pl) {
+    pl = { tit: "dalla letteratura di riferimento", righe: [] };
+    const k = parti.findLastIndex(p => PARTI_METODO.has(p.tit) || PARTI_PASSI.has(p.tit));
+    parti.splice(k >= 0 ? k + 1 : 1, 0, pl);
+  }
+  const tenute = [];
+  const coperti = new Set();
+  for (const riga of pl.righe) {
+    if (!riga.trim()) continue;
+    const studi = lett.filter(l => (l.n && riga.includes(`[S${l.n}]`)) || (l.cita && riga.includes(l.cita)));
+    if (studi.length !== 1 || !rigaLetteraturaOk(riga, perS.get(String(studi[0].n)) || [])) continue;
+    tenute.push(riga);
+    coperti.add(String(studi[0].n));
+  }
+  for (const l of lett) {
+    if (coperti.has(String(l.n))) continue;
+    const frase = fraseStudio(perS.get(String(l.n)) || [], domanda);
+    const riga = rigaStudio(l, frase);
+    if (riga) tenute.push(riga);
+  }
+  pl.righe = tenute;
+  if (!pl.righe.length) {
+    const i = parti.indexOf(pl); if (i >= 0) parti.splice(i, 1);
+  }
+  const out = [];
+  for (const p of parti) {
+    if (p.tit && !p.righe.some(r => r.trim())) continue;
+    if (p.tit) { out.push(TITOLI[p.tit] || p.tit); if (out.length > 1 && out[out.length - 2]?.trim()) out.splice(out.length - 1, 0, ""); }
+    out.push(...p.righe);
+  }
+  return out.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+// I brani di letteratura restano nel prompt anche se il tetto taglia il resto.
+export function testoConLetteratura(ctx, budget) {
+  const testo = String(ctx?.testo || "");
+  if (!budget || testo.length <= budget) return testo;
+  const blocchi = testo.split("\n\n---\n\n");
+  const lett = blocchi.filter(b => RE_BLOCCO_LETT.test(b));
+  const altri = blocchi.filter(b => !RE_BLOCCO_LETT.test(b));
+  const coda = lett.join("\n\n---\n\n");
+  const spazio = Math.max(budget - (coda ? coda.length + 8 : 0), Math.floor(budget * 0.55));
+  let corpo = "";
+  for (const b of altri) {
+    const add = (corpo ? "\n\n---\n\n" : "") + b;
+    if ((corpo + add).length > spazio) { if (corpo) break; continue; }
+    corpo += add;
+  }
+  return [corpo, coda].filter(Boolean).join("\n\n---\n\n");
+}
+
 // gruppi = [{ ix, res, privato }]
 export function contesto(...gruppi) {
   if (gruppi.length === 2 && gruppi[0]?.passi && gruppi[1]?.risultati) gruppi = [{ ix: gruppi[0], res: gruppi[1] }]; // firma vecchia (ix, res)
   const fonti = []; const blocchi = []; const testiNorm = {}; const codici = [];
-  for (const { ix, res, privato, budget = 8000 } of gruppi) {
+  for (const { ix, res, privato, budget = 8000, domanda: domandaCtx = "" } of gruppi) {
     if (!ix || !res) continue;
     let usati = 0;
     for (const r0 of res.risultati) {
@@ -342,11 +961,44 @@ export function contesto(...gruppi) {
         const sez = ["In breve", "L’UDA in sintesi", "Domanda generativa", "Per replicare"].map(z => ix.passi.find(x => x.ref === r.ref && x.sezione === z)?.id).filter(Boolean);
         ids = [...new Set([...ids.slice(0, 2), ...sez, ...ids.slice(2)])];
       }
+      let sezioniGesto = [];
+      if ((r.tipo_fonte === "team" || r.tipo === "metodo" || r.tipo_fonte === "rielaborato") && r.tipo_fonte !== "letteratura") {
+        const tema = temaDomanda(domandaCtx);
+        const prioritaG = tema.apprend && !tema.salutogen
+          ? [/cosa cambia, in pratica/i, /verso la prossima uscita/i, /mapmaking|grandi mappe|piccoli luoghi/i, /passeggiate sensoriali/i]
+          : tema.salutogen
+          ? [/verso la prossima uscita/i, /passeggiate sensoriali/i, /regole del gioco/i, /cosa cambia, in pratica/i]
+          : [/passeggiate sensoriali/i, /regole del gioco/i, /cosa cambia, in pratica/i, /verso la prossima uscita/i, /l['’]attenzione è un muscolo/i];
+        sezioniGesto = prioritaG.map(re => ix.passi.find(x => x.ref === r.ref && re.test(x.sezione || ""))?.id).filter(Boolean);
+        if (sezioniGesto.length) {
+          ids = [...new Set([...sezioniGesto, ...ids])];
+          if (!r.maxPassi) r.maxPassi = 3;
+        }
+      }
+      if (r.tipo_fonte === "letteratura") {
+        const priorita = [/tesi centrale/i, /tema del manifesto/i, /cosa serve/i];
+        const extra = priorita.map(re => {
+          const cand = ix.passi.filter(x => x.ref === r.ref && re.test(x.sezione || ""));
+          if (!cand.length) return null;
+          return [...cand].sort((a, b) => {
+            const qa = /domande a cui risponde/i.test(a.testo || "") && (a.testo || "").length < 600 ? 1 : 0;
+            const qb = /domande a cui risponde/i.test(b.testo || "") && (b.testo || "").length < 600 ? 1 : 0;
+            return (qa - qb) || ((b.testo || "").length - (a.testo || "").length);
+          })[0].id;
+        }).filter(Boolean);
+        ids = [...new Set([...extra, ...ids])];
+        if (!r.maxPassi) r.maxPassi = 3;
+      }
       let scelti = ids.slice(0, r.maxPassi || (privato ? 2 : r.tipo === "uda" ? 6 : 3));
-      if (r.maxPassi) scelti = scelti.sort((a, b) => ix.passi.findIndex(x => x.id === a) - ix.passi.findIndex(x => x.id === b)); // in ordine di lettura
+      if (r.maxPassi && r.tipo_fonte !== "letteratura" && !sezioniGesto.length) scelti = scelti.sort((a, b) => ix.passi.findIndex(x => x.id === a) - ix.passi.findIndex(x => x.id === b)); // in ordine di lettura
       for (const id of scelti) {
         const p = ix.passi.find(x => x.id === id); if (!p) continue;
-        if (usati + p.testo.length > budget) { if (r.maxPassi) continue; break; }
+        if (usati + p.testo.length > budget) {
+          const giàFonte = fonti.some(f => f.titolo === r.titolo);
+          if (r.tipo_fonte === "letteratura" && !giàFonte) { /* un brano per studio, anche oltre il budget */ }
+          else if (r.maxPassi) continue;
+          else break;
+        }
         usati += p.testo.length;
         if (r.tipo === "normativa") (testiNorm[r.titolo] ||= []).push(p.testo);
         let n = fonti.findIndex(f => f.titolo === r.titolo) + 1;
@@ -515,7 +1167,7 @@ export function decifraCorpus(obj, chiaveB64) {
 
 let ixPrivato, ixNormativa, ixLetteratura; // undefined = non ancora provato, null = non disponibile
 // Restituisce l'indice dei materiali (team, metodo, manifesto…); quello delle Indicazioni nazionali va in ixNormativa.
-// La letteratura di riferimento ha un indice suo (come le Indicazioni): al massimo 2 testi per risposta, senza togliere posto alle schede.
+// La letteratura di riferimento ha un indice suo (come le Indicazioni): fino a 3 testi per risposta quando la domanda ha più temi, senza togliere posto alle schede.
 export function indiceDaCifrato(cifrato, chiave) {
   ixNormativa = null; ixLetteratura = null;
   try {
@@ -707,7 +1359,8 @@ export async function chiamaModello(cfg, domanda, ctx, generali = false, approfo
 // [S1, S2] o [S1,S3] → [S1][S2] (il sito collega solo [S1]); nei «I passi per il tuo territorio» i segni restano solo
 // sui passi numerati, spostati in fondo (verificaPassi poi ne tiene al massimo uno, se il passo viene davvero da quella fonte).
 export function ripulisci(testo) {
-  let t = String(testo || "").replace(/\[S(\d+(?:\s*[,;]\s*S?\d+)+)\]/g, (m, g) => g.split(/\s*[,;]\s*/).map(x => `[S${x.replace(/^S/, "")}]`).join(""));
+  let t = String(testo || "").replace(/^\s*LIVELLO DELLE FONTI:.*$/gm, "").replace(/\n{3,}/g, "\n\n");
+  t = t.replace(/\[S(\d+(?:\s*[,;]\s*S?\d+)+)\]/g, (m, g) => g.split(/\s*[,;]\s*/).map(x => `[S${x.replace(/^S/, "")}]`).join(""));
   t = t.replace(/\*\*([^*]+)\*\*/g, "$1").replace(/(^|[\s(«])\*([^*\n]+)\*(?=[\s.,;:!?)»]|$)/gm, "$1$2");
   t = correggiPreposizioni(t.replace(/[\u00ad\u200b-\u200d\u2060\ufeff]/g, "")) // via trattini morbidi e caratteri invisibili
     .replace(/^\s*(-{3,}|\*{3,}|_{3,})\s*$/gm, "") // righe separatrici markdown
@@ -1160,6 +1813,44 @@ export function gradoDisciplina(ix, s, req) {
   return 0;
 }
 // Tra le UDA pertinenti, se qualcuna ha la disciplina come principale restano solo quelle.
+// Un'UDA entra solo se la domanda nomina quella comunità/luogo, oppure se coincidono classe e disciplina.
+export function udaAdattaAllaDomanda(ix, r, req) {
+  if (!r || r.tipo !== "uda") return false;
+  const s = ix?.schede?.get ? ix.schede.get(r.ref) : null;
+  const com = r.comunita || s?.comunita || null;
+  if (req.comunita && com === req.comunita) {
+    if (req.ordine) return udaPertinente(ix, s, req);
+    return true;
+  }
+  if (req.ordine && req.discipline.length) return udaPertinente(ix, s, req);
+  return false;
+}
+export function domandaGenerale(domanda) {
+  const req = richiestaDomanda(domanda);
+  return !req.comunita && !(req.ordine && req.discipline.length);
+}
+export function togliRaccontoLuogoGenerale(testo, domanda) {
+  if (!domandaGenerale(domanda) || !testo) return testo;
+  const RE_LUOGO_TESTO = /\b(botrugno|valdobbiadene|conegliano|siracusa|ciane|nilo|marziano|ostia|pordenone|druento|fossalon|grado|salento|zenson|volon|lerno|budduso|buddusò|pattada|forestas)\b/i;
+  const parti = []; let cur = { tit: null, righe: [] }; parti.push(cur);
+  for (const riga of String(testo).split("\n")) {
+    const m = riga.match(RE_TITOLO);
+    if (m) { cur = { tit: chiaveTitolo(m[1]), righe: [] }; parti.push(cur); const r = riga.slice(m[0].length); if (r.trim()) cur.righe.push(r); }
+    else cur.righe.push(riga);
+  }
+  const racconti = new Set(["il racconto", "un'esperienza che può ispirarti"]);
+  for (const p of parti) {
+    if (!racconti.has(p.tit)) continue;
+    if (RE_LUOGO_TESTO.test(p.righe.join("\n"))) p.righe = [];
+  }
+  const out = [];
+  for (const p of parti) {
+    if (p.tit && !p.righe.some(r => r.trim())) continue;
+    if (p.tit) { out.push(TITOLI[p.tit] || p.tit); if (out.length > 1 && out[out.length - 2]?.trim()) out.splice(out.length - 1, 0, ""); }
+    out.push(...p.righe);
+  }
+  return out.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
 export function filtraUda(ix, risultati, req) {
   const ok = risultati.filter(r => r.tipo !== "uda" || udaPertinente(ix, ix.schede.get(r.ref), req));
   if (!req.discipline.length) return ok;
@@ -1175,10 +1866,11 @@ export function applicaGerarchia(ix, ixP, domanda, res, resP) {
   // documenti privati legati a un luogo (esperienze del team, lezioni sul territorio): contano come territorio di quel luogo
   const delLuogo = r => !!comunitaDi(r) && r.tipo !== "normativa";
   let pub = vincoli ? filtraUda(ix, res?.risultati || [], req) : [...(res?.risultati || [])];
+  pub = pub.filter(r => r.tipo !== "uda" || udaAdattaAllaDomanda(ix, r, req));
   // il PROGRAMMA di un'altra classe non serve: resta solo quello della classe chiesta
   const altraClasse = r => req.ordine === "primaria" && req.n && (r.titolo.match(/^Programma della classe (\w+) primaria/) || [])[1] && normalizza(r.titolo.match(/^Programma della classe (\w+)/)[1]) !== ETICHETTA_N[req.n];
   let pri = (resP?.risultati || []).filter(r => !altraClasse(r) && (!delLuogo(r) || !vincoli || (req.comunita && comunitaDi(r) === req.comunita)));
-  if (pub.some(r => r.tipo === "uda") || (!vincoli && pri.some(r => delLuogo(r) && r.stato === "vissuta"))) {
+  if (pub.some(r => r.tipo === "uda" && udaAdattaAllaDomanda(ix, r, req))) {
     return { res: { ...res, risultati: pub }, resP: resP && { ...resP, risultati: pri }, livello: "uda", req, vincoli };
   }
   // 2) territorio: aule e documenti della comunità nominata
@@ -1511,7 +2203,8 @@ export async function rispondi(cfg, domanda, { approfondisci = false } = {}) {
   // pool più largo: le UDA di un'altra classe o disciplina si tolgono dopo (gerarchia delle fonti)
   let res = cerca(ix, domanda, { max: 12 });
   res.risultati = res.risultati.filter(r => !nascosto(r));
-  { const req = richiestaDomanda(domanda); if (req.ordine || req.discipline.length) res.risultati = filtraUda(ix, res.risultati, req); }
+  { const req = richiestaDomanda(domanda); if (req.ordine || req.discipline.length) res.risultati = filtraUda(ix, res.risultati, req);
+    res.risultati = res.risultati.filter(r => r.tipo !== "uda" || udaAdattaAllaDomanda(ix, r, req)); }
   res.risultati = res.risultati.slice(0, maxPub);
   const ixP = await indicePrivato();
   let resP = ixP ? cerca(ixP, domanda, { max: approfondisci ? 5 : 4, comunitaMorbida: true }) : null;
@@ -1521,9 +2214,15 @@ export async function rispondi(cfg, domanda, { approfondisci = false } = {}) {
   const generali = trovati === 0;
   if (trovati < 3) ({ res, resP } = fontiDiMetodo(ix, ixP, domanda, res, resP));
   ({ res, resP } = fontiMappe(ix, ixP, domanda, res, resP));
+  ({ res, resP } = fontiGestiUscita(ix, ixP, domanda, res, resP));
+  const gestiTenuti = (resP?.risultati || []).filter(r => r.gestoUscita);
   const gerarchia = applicaGerarchia(ix, ixP, domanda, res, resP);
   gerarchia.approfondisci = approfondisci; // nell'approfondimento fino a 5 passi per parte
   ({ res, resP } = gerarchia);
+  // i brani operativi scelti per la domanda non devono cadere quando il livello è la base condivisa
+  if (resP && gestiTenuti.length) {
+    resP = { ...resP, risultati: [...gestiTenuti, ...(resP.risultati || []).filter(r => !gestiTenuti.some(g => g.titolo === r.titolo))] };
+  }
   // approfondimento: dal territorio (libro km0, sintesi) più passi, per le schede e i dettagli
   if (approfondisci && resP) resP = { ...resP, risultati: resP.risultati.map(r => r.maxPassi === 4 ? { ...r, maxPassi: 7 } : r) };
   if (!res.risultati.length && !resP?.risultati.length) {
@@ -1537,14 +2236,14 @@ export async function rispondi(cfg, domanda, { approfondisci = false } = {}) {
   const resL = ixL ? cercaLetteratura(ixL, domanda, { max: 2 }) : null;
   if (resL) resL.risultati = resL.risultati.filter(r => !nascosto(r));
   const conL = !!resL?.risultati.length;
-  const ctx = contesto({ ix, res, budget: (resP?.risultati.length ? 8000 : 13000) * piu }, { ix: ixP, res: resP, privato: true, budget: (gerarchia.livello === "territorio" ? 14000 : gerarchia.livello === "condivisa" ? 11000 : 5500) * piu },
-    { ix: ixL, res: conL ? resL : null, privato: true, budget: 3500 }, { ix: ixN, res: resN, privato: true, budget: 9000 });
+  const ctx = contesto({ ix, res, budget: (resP?.risultati.length ? 8000 : 13000) * piu, domanda }, { ix: ixP, res: resP, privato: true, budget: (gerarchia.livello === "territorio" ? 14000 : gerarchia.livello === "condivisa" ? 11000 : 5500) * piu, domanda },
+    { ix: ixL, res: conL ? resL : null, privato: true, budget: 8000 }, { ix: ixN, res: resN, privato: true, budget: 9000 });
   try {
     // risposta a due livelli: al modello l'elenco dei luoghi del territorio tra le FONTI, per la parte «Cosa si impara qui:»
     const luoghi = gerarchia.livello === "territorio" ? ctx.fonti.filter(f => f.tipo === "aula" || /^TERRITORIO|knowledge base territoriale|Libro di testo km0/i.test(f.titolo || "")).map(f => `${f.titolo} [S${f.n}]`) : [];
     const rigaLuoghi = luoghi.length ? `\nLUOGHI E CONTENUTI DEL TERRITORIO TRA LE FONTI (per «Cosa si impara qui:»): ${luoghi.join("; ")}.` : "";
     let grezza;
-    const elabora = gz => aggiungiInvito(verificaCitazioni(separaLetteratura(espandiCodici(verificaLetteratura(controlliPassi(verificaPassi(soloParti(ripulisci(gz), gerarchia), ctx.testo), ctx.testo, gerarchia), ctx.testo), ctx.codici, ctx.fonti, domanda), ctx.fonti, studiLetteratura()), ctx.fonti, ctx.testiNorm), domanda);
+    const elabora = gz => aggiungiInvito(verificaCitazioni(togliRaccontoLuogoGenerale(assicuraLetteratura(separaLetteratura(espandiCodici(verificaLetteratura(controlliPassi(verificaPassi(soloParti(ripulisci(gz), gerarchia), ctx.testo), ctx.testo, gerarchia), ctx.testo), ctx.codici, ctx.fonti, domanda), ctx.fonti, studiLetteratura()), ctx.fonti, ctx.testo, domanda), domanda), ctx.fonti, ctx.testiNorm), domanda);
     const passiContenuto = t => { let dentro = false, n = 0; for (const r of String(t || "").split("\n")) { const mt = r.match(RE_TITOLO); if (mt) { dentro = chiaveTitolo(mt[1]) === "cosa si impara qui"; continue; } if (dentro && /^\s*\d+[.)]\s/.test(r)) n++; } return n; };
     if (gerarchia.livello === "territorio") {
       // risposta a due livelli: due chiamate in parallelo, così il metodo e i contenuti restano separati davvero.
@@ -1566,10 +2265,15 @@ export async function rispondi(cfg, domanda, { approfondisci = false } = {}) {
         const g2b = await chiamaModello({ ...cfg, temperatura: 0.5 }, domanda, `${rigaLivello(gerarchia)}${rigaLuoghi}\n${p2} Usa SOLO fatti, nomi e numeri scritti parola per parola nelle FONTI.\n\n${terr.join("\n\n---\n\n").slice(0, 20000 + (approfondisci ? 8000 : 0))}`, generali, approfondisci).catch(() => "");
         if (g2b && passiContenuto(elabora(`${g1}\n\n${g2b}`)) > passiContenuto(elabora(grezza))) grezza = `${g1}\n\n${g2b}`;
       }
-    } else grezza = await chiamaModello(cfg, domanda, rigaLivello(gerarchia) + rigaLuoghi + "\n\n" + ctx.testo.slice(0, (resN ? 30000 : gerarchia.livello === "uda" ? 15000 : 24000) + (conL ? 4000 : 0) + (approfondisci ? 8000 : 0)), generali, approfondisci);
+    } else {
+      const notaGen = (gerarchia.livello !== "uda" && !gerarchia.req?.comunita)
+        ? "Domanda generale: non scrivere il racconto di un'UDA di un luogo preciso e non nominare comunità o schede di un territorio che non è nella domanda. Parti dai passi di metodo (o, se la domanda chiede solo la letteratura, dal paragrafo «Dalla letteratura di riferimento:»).\n\n"
+        : "";
+      grezza = await chiamaModello(cfg, domanda, rigaLivello(gerarchia) + rigaLuoghi + "\n\n" + notaGen + testoConLetteratura(ctx, (resN ? 30000 : gerarchia.livello === "uda" ? 15000 : 24000) + (conL ? 4000 : 0) + (approfondisci ? 8000 : 0)), generali, approfondisci);
+    }
     let risposta = elabora(grezza);
     // risposta di rifiuto (fuori tema): niente fonti mostrate
-    let fonti = /\[S\d+\]/.test(risposta || "") || /^Dalla letteratura di riferimento:/m.test(risposta || "") ? ctx.fonti : [];
+    let fonti = /\[S\d+\]/.test(risposta || "") || /^Dalla letteratura di riferimento:/m.test(risposta || "") || ctx.fonti.some(f => f.lett) ? ctx.fonti : [];
     if (risposta) risposta = risposta.replace(/^((?:Come vivere l['’]esperienza|Cosa si impara qui):)\n\s*\n/gm, "$1\n").replace(/^(\d+[.)] .*)\n\s*\n(?=\d+[.)] )/gm, "$1\n");
     if (risposta && /^(Come vivere l['’]esperienza|Cosa si impara qui):$/m.test(risposta)) risposta = tagliaParole(risposta, approfondisci ? 450 : 220);
     // risposta a due livelli: un solo traguardo, il primo scelto
