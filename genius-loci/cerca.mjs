@@ -111,7 +111,8 @@ export function capisci(domanda) {
     out.classe = 'infanzia'; out.classeEtichetta = 'scuola dell’infanzia';
   }
   for (const d of DISCIPLINE) if (q.includes(' ' + d + ' ') || q.includes(' ' + d.slice(0, -1))) out.discipline.push(d === 'motoria' ? 'educazione motoria' : d);
-  if (/\b(hanno detto|ha detto|dicono|dice|hanno scritto|parole dei bambini|voci|voce dei bambini|frasi dei bambini|cosa pensano)\b/.test(q)) out.intento = 'voci';
+  // «cosa dice la letteratura» non è una richiesta delle voci dei bambini
+  if (/\b(parole dei bambini|voci|voce dei bambini|frasi dei bambini|cosa pensano)\b/.test(q) || (/\b(hanno detto|ha detto|dicono|dice|hanno scritto)\b/.test(q) && !/\b(letteratur|stud[io]|autori)\w*\b/.test(q))) out.intento = 'voci';
   else if (/\b(come si fa|metodo|survey|ferita|sette passi|7 passi|passi del|categorie|categoria|cos e il genius|che cos e|ruskin|terzo paesaggio|non luogh)/.test(q) || /passeggiata genius/.test(q)) out.intento = 'metodo';
   else if (/\b(aula|aule|luogo|luoghi|dove posso|dove andare|posto)\b/.test(q)) out.intento = 'aula';
   // parole di contenuto: tolgo luoghi-filtro e numeri di classe
@@ -346,4 +347,80 @@ function introduzione(ix, cap, risultati, lista, classeMancante) {
   }
   const t = tema(cap);
   return { tipo: 'generale', testo: `Ho trovato ${lista.length === 1 ? `un risultato che parla` : `${lista.length} risultati che parlano`}${t ? ` di ${t}` : ''}${dove}${perChi}${lista.length > 1 ? (risultati.length === 1 ? '; ti mostro il più pertinente' : `; ti mostro i ${risultati.length} più pertinenti`) : ''}.${statoFrase}${scusaClasse}` };
+}
+
+// Ricerca della sola letteratura di riferimento: non usa la soglia e i pesi pensati per UDA e aule.
+// «aperto» e «outdoor» qui restano termini (nella ricerca generale sono parole vuote);
+// salutogenico/salutogenesi/salutogenic e biofilia si richiamano fra loro; i verbi deboli
+// («rendere», «possono», «aiutare») e le parole «letteratura di riferimento» (presenti in ogni scheda)
+// non alzano la soglia. Così una domanda su salutogenesi o lezioni all'aperto trova gli studi anche
+// senza nominare «letteratura».
+const LETT_TENERE = new Set(['aperto', 'aperta', 'outdoor']);
+const LETT_DEBOLI = new Set(['render', 'posson', 'aiutar', 'voler', 'dover', 'far', 'andar', 'venir']);
+const LETT_META = new Set(['letteratur', 'riferiment']);
+const LETT_SIN = {
+  salutogenic: ['salutogenes'],
+  salutogenes: ['salutogenic'],
+  biofili: ['biofilic', 'biophili'],
+  biofilic: ['biofili', 'biophili'],
+  apert: ['outdoor'],
+  outdoor: ['apert'],
+};
+
+export function cercaLetteratura(ix, domanda, { max = 2 } = {}) {
+  const cap = capisci(domanda);
+  const q = ' ' + normalizza(domanda) + ' ';
+  const termini = [...new Set([
+    ...cap.termini,
+    ...parole(q).filter(w => LETT_TENERE.has(w)).map(radice),
+  ])];
+  const forti = termini.filter(t => !LETT_DEBOLI.has(t) && !LETT_META.has(t));
+  const pesati = [];
+  const origini = forti.length ? forti : termini;
+  for (const t of origini) pesati.push([t, 1, t]);
+  for (const t of origini) for (const s of (LETT_SIN[t] || [])) if (!origini.includes(s)) pesati.push([s, 0.9, t]);
+  if (!pesati.length) return { capito: cap, risultati: [], totale: 0 };
+
+  const candidati = [];
+  for (const p of ix.passi) {
+    if (p.tipo_fonte && p.tipo_fonte !== 'letteratura' && p.tipo_base !== 'letteratura') continue;
+    let s = 0; const coperti = new Set(); const trovati = new Set();
+    for (const [t, w, origine] of pesati) {
+      const v = bm25(ix, p, t);
+      if (v > 0) { s += v * w; coperti.add(origine); trovati.add(t); }
+    }
+    if (s <= 0) continue;
+    candidati.push({ p, s, coperti, trovati });
+  }
+  const gruppi = new Map();
+  for (const c of candidati) {
+    const k = c.p.ref;
+    const g = gruppi.get(k);
+    if (!g) gruppi.set(k, { chiave: k, migliore: c, punteggio: c.s, coperti: new Set(c.coperti), trovati: new Set(c.trovati), voci: [], passi: [c] });
+    else {
+      g.punteggio += c.s * 0.25; g.passi.push(c);
+      c.coperti.forEach(x => g.coperti.add(x)); c.trovati.forEach(x => g.trovati.add(x));
+      if (c.s > g.migliore.s) { g.punteggio += g.migliore.s * 0.75 - c.s * 0.25 + c.s - g.migliore.s; g.migliore = c; }
+    }
+  }
+  let lista = [...gruppi.values()];
+  const nForti = origini.length;
+  const soglia = nForti <= 1 ? 1 : nForti === 2 ? 1 : 2;
+  lista = lista.filter(g => g.coperti.size >= soglia);
+  lista.sort((a, b) => b.punteggio - a.punteggio);
+  if (lista.length) { const top = lista[0].punteggio; lista = lista.filter(g => g.punteggio >= top * 0.18); }
+  const quanti = nForti >= 3 ? Math.max(max, 3) : max;
+  // se la domanda ha più temi (biofilia e lezioni, ecc.), tieni almeno uno studio per tema
+  const scelti = [];
+  for (const t0 of origini) {
+    if (scelti.length >= quanti) break;
+    const g = lista.find(x => x.coperti.has(t0) && !scelti.includes(x));
+    if (g) scelti.push(g);
+  }
+  for (const g of lista) {
+    if (scelti.length >= quanti) break;
+    if (!scelti.includes(g)) scelti.push(g);
+  }
+  const risultati = scelti.map(g => scheda(ix, g, cap));
+  return { capito: cap, risultati, totale: lista.length, soglia };
 }
