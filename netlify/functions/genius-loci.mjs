@@ -43,7 +43,7 @@ import { inflateSync } from "node:zlib";
 import dati from "../../genius-loci/indice.json" with { type: "json" };
 import corpusCifrato from "../genius-loci-dati/corpus.cifrato.json" with { type: "json" };
 import NASCOSTE from "../../genius-loci/comunita-nascoste.json" with { type: "json" };
-import { preparaIndice, cerca, capisci, normalizza, radice, COMUNITA } from "../../genius-loci/cerca.mjs";
+import { preparaIndice, cerca, capisci, cercaLetteratura, normalizza, radice, COMUNITA } from "../../genius-loci/cerca.mjs";
 
 const env = (k, d) => (globalThis.Netlify?.env?.get?.(k) ?? process.env[k] ?? d);
 const num = (k, d) => { const v = parseInt(env(k, ""), 10); return Number.isFinite(v) && v > 0 ? v : d; };
@@ -99,7 +99,7 @@ Regole che non puoi mai violare:
    Scrivi i luoghi con la preposizione giusta: «in Salento», «in Puglia», «in Veneto», «a Valdobbiadene».
    Le esperienze vissute si raccontano al passato (passato prossimo: «hanno percorso», «hanno ascoltato»), anche se la scheda è scritta al presente; le proposte (idee ancora da provare) e i passi si scrivono al condizionale o come suggerimento («si potrebbe…», «potete…»).
    Dopo i passi, e SOLO quando servono, possono venire nell'ordine: il paragrafo «Dalla letteratura di riferimento:», la parte «Traguardi a cui può concorrere:» (regola 13) e nient'altro (l'invito della regola 15 lo aggiunge il sito).
-   Se tra le FONTI ci sono «LETTERATURA DI RIFERIMENTO», usale nel paragrafo a parte «Dalla letteratura di riferimento:», dopo i passi: ogni studio ha la riga «CITA COME: …»: nomina lo studio solo con quelle parole esatte (senza scrivere «CITA COME»), seguite dal suo segno [S…] (nella forma «Cognome e colleghi (anno) [S…]»). Se tra le FONTI non c'è nessuna «LETTERATURA DI RIFERIMENTO», non scrivere il paragrafo «Dalla letteratura di riferimento:» e non nominare studi o autori scientifici che non compaiono nelle FONTI. Ogni frase parla di un solo studio: non attribuire mai a un autore ciò che dice un altro studio. Non aggiungere luoghi, numeri, età o dettagli dello studio che non sono scritti nella sua sintesi. Non mescolarle con il racconto né con i passi: lì vanno SOLO le esperienze delle comunità (UDA, aule, materiali del team) e, nei passi, le idee delle RIELABORAZIONI dei libri, mai frasi, dati o idee della letteratura. Se le FONTI contengono solo letteratura, ometti il racconto.
+   Se tra le FONTI ci sono «LETTERATURA DI RIFERIMENTO», scrivi il paragrafo a parte «Dalla letteratura di riferimento:», dopo i passi (è dovuto se la domanda parla di salutogenesi, biofilia, lezioni all'aperto o natura). Ogni studio ha la riga «CITA COME: …»: nomina lo studio solo con quelle parole esatte (senza scrivere «CITA COME»), seguite dal suo segno [S…], all'inizio della frase, per esempio «Secondo Cognome e colleghi (2018) [S4], …». Non mettere il nome e il [S…] solo in fondo alla frase. Se tra le FONTI non c'è nessuna «LETTERATURA DI RIFERIMENTO», non scrivere il paragrafo «Dalla letteratura di riferimento:» e non nominare studi o autori scientifici che non compaiono nelle FONTI. Ogni frase parla di un solo studio: non attribuire mai a un autore ciò che dice un altro studio. Non aggiungere luoghi, numeri, età o dettagli dello studio che non sono scritti nella sua sintesi. Non mescolarle con il racconto né con i passi: lì vanno SOLO le esperienze delle comunità (UDA, aule, materiali del team) e, nei passi, le idee delle RIELABORAZIONI dei libri, mai frasi, dati o idee della letteratura. Se le FONTI contengono solo letteratura, ometti il racconto.
    Non attribuire mai alle FONTI ciò che non c'è scritto.
 2. Sulle nostre comunità, scuole ed esperienze usa SOLO le FONTI: non inventare MAI docenti, date, nomi di scuole, prodotti, risultati o fatti attribuiti a loro. Se un dato nelle fonti è incerto o «da completare», dillo.
 3. Non inventare fatti specifici su luoghi che non conosci (nomi di parchi, fiumi, monumenti, associazioni, storia locale). Suggerisci invece COSA cercare o osservare: il torrente o il parco vicino alla scuola, un custode o un anziano del paese, l'archivio del comune, la biblioteca, il museo locale, le mappe storiche.
@@ -280,7 +280,20 @@ export function separaLetteratura(testo, fonti = [], tuttiStudi = []) {
         i = j;
       }
     }
-    pl.righe = righe.filter(r => !r.trim() || citata(r));
+    const segnoDi = l => {
+      const n = fonti.findIndex(f => f === l) + 1;
+      return n ? `[S${n}]` : (l.n ? `[S${l.n}]` : "");
+    };
+    const attribuisci = r => {
+      if (!r.trim() || citata(r)) return r;
+      if (lett.length === 1) {
+        const l = lett[0], seg = segnoDi(l);
+        const corpo = r.trim().replace(/^secondo\s+/i, "");
+        return `Secondo ${l.cita}${seg ? " " + seg : ""}, ${corpo.replace(/^\p{Lu}(?!\p{Lu})/u, c => c.toLowerCase())}`;
+      }
+      return r; // più studi: meglio una riga senza segno che cancellare il risultato
+    };
+    pl.righe = righe.map(attribuisci).filter(r => !r.trim() || citata(r) || lett.length);
   }
   if (spostate.length) {
     if (!pl) { // dopo il racconto e i passi, prima dei traguardi
@@ -798,7 +811,7 @@ export function verificaLetteratura(testo, ctxTesto = "") {
     const mt = riga.match(RE_TITOLO); if (mt) { parte = chiaveTitolo(mt[1]); return riga; }
     const lett = parte === "dalla letteratura di riferimento";
     if (!lett && !PARTI_RACCONTO.has(parte)) return riga;
-    if (lett) riga = riga.replace(/(\S.*?[.!?»)])\s+[A-ZÀ-Ý][\p{L}'’ -]+ (e colleghi|e [A-ZÀ-Ý][\p{L}'’-]+) \(\d{4}\)\s*(\[S\d+\])?\s*$/u, "$1");
+    if (lett) riga = riga.replace(/(\S.*?[.!?»)])\s+[A-ZÀ-Ý][\p{L}'’ -]+ (e colleghi|e [A-ZÀ-Ý][\p{L}'’-]+) \(\d{4}\)\s*(\[S\d+\])?\s*$/u, (m, testa) => /\[S\d+\]/.test(testa) || /\(\d{4}\)/.test(testa) ? testa : m);
     const frasi = riga.split(/(?<=[.!?»)\]])\s+(?=[A-ZÀ-Ý«“"(])/);
     const tenute = frasi.filter(f => {
       const cit = [...f.matchAll(/\[S(\d+)\]/g)].map(x => testi.get(x[1])).filter(Boolean);
@@ -1521,7 +1534,7 @@ export async function rispondi(cfg, domanda, { approfondisci = false } = {}) {
     sempre: (gerarchia.livello === "territorio" || gerarchia.livello === "condivisa") && gerarchia.req?.discipline?.length ? { discipline: gerarchia.req.discipline, n: gerarchia.req.n } : null });
   // Letteratura di riferimento: fino a 2 testi pertinenti, dopo le schede e prima delle Indicazioni
   const ixL = indiceLetteratura();
-  const resL = ixL && capisci(domanda).termini.length >= 2 ? cerca(ixL, domanda, { max: 2, comunitaMorbida: true }) : null;
+  const resL = ixL ? cercaLetteratura(ixL, domanda, { max: 2 }) : null;
   if (resL) resL.risultati = resL.risultati.filter(r => !nascosto(r));
   const conL = !!resL?.risultati.length;
   const ctx = contesto({ ix, res, budget: (resP?.risultati.length ? 8000 : 13000) * piu }, { ix: ixP, res: resP, privato: true, budget: (gerarchia.livello === "territorio" ? 14000 : gerarchia.livello === "condivisa" ? 11000 : 5500) * piu },
@@ -1556,7 +1569,7 @@ export async function rispondi(cfg, domanda, { approfondisci = false } = {}) {
     } else grezza = await chiamaModello(cfg, domanda, rigaLivello(gerarchia) + rigaLuoghi + "\n\n" + ctx.testo.slice(0, (resN ? 30000 : gerarchia.livello === "uda" ? 15000 : 24000) + (conL ? 4000 : 0) + (approfondisci ? 8000 : 0)), generali, approfondisci);
     let risposta = elabora(grezza);
     // risposta di rifiuto (fuori tema): niente fonti mostrate
-    let fonti = /\[S\d+\]/.test(risposta || "") ? ctx.fonti : [];
+    let fonti = /\[S\d+\]/.test(risposta || "") || /^Dalla letteratura di riferimento:/m.test(risposta || "") ? ctx.fonti : [];
     if (risposta) risposta = risposta.replace(/^((?:Come vivere l['’]esperienza|Cosa si impara qui):)\n\s*\n/gm, "$1\n").replace(/^(\d+[.)] .*)\n\s*\n(?=\d+[.)] )/gm, "$1\n");
     if (risposta && /^(Come vivere l['’]esperienza|Cosa si impara qui):$/m.test(risposta)) risposta = tagliaParole(risposta, approfondisci ? 450 : 220);
     // risposta a due livelli: un solo traguardo, il primo scelto
