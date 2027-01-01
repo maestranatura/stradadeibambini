@@ -149,10 +149,16 @@ function frasiConteggi(c){
   return bits;
 }
 
+function urlEsperienza(e, id){
+  const ident = id || (e && e.id) || '';
+  const contributo = (e && typeof e === 'object' && e.contributo) || String(ident).startsWith('contrib-');
+  if(contributo) return '/esperienza.html?id=' + encodeURIComponent(ident);
+  return '/esperienze/' + encodeURIComponent(ident) + '/';
+}
 function card(e, note=''){
   const vNote = (e.videos&&e.videos.length) ? `<p class="match-note">Video documentato · ${(e.videos||[]).length} clip</p>` : '';
   const desc=P(e.descrizione);
-  return `<article class="experience">${etichettaScheda(e)}${metaPercorso(e)}${e.codice?` <span class="provenance">${esc(e.codice)}</span>`:''}<h3><a href="esperienza.html?id=${encodeURIComponent(e.id)}">${esc(e.titolo)}</a></h3><p>${esc(e.aula)} · ${esc(e.community)}</p>${note?`<p class="match-note">${esc(note)}</p>`:''}${vNote}${desc?`<p>${esc(desc)}</p>`:''}<p class="tags">${esc((e.eta||[]).join(' · '))} / ${esc((e.gruppo||[]).map(g=>groupLabels[g]||g).join(' · '))}<br>${esc((e.discipline||[]).join(' · '))}</p>${e.contributo?raccontatoDaHtml(e):`<p class="provenance">${esc(P(e.provenienza||''))}</p>`}<p><a href="esperienza.html?id=${encodeURIComponent(e.id)}">Apri la scheda →</a>${aulaEsiste(e.aula_id)?` · <a href="aula.html?id=${encodeURIComponent(e.aula_id)}">Vai all’aula →</a>`:''}</p></article>`;
+  return `<article class="experience">${etichettaScheda(e)}${metaPercorso(e)}${e.codice?` <span class="provenance">${esc(e.codice)}</span>`:''}<h3><a href="${urlEsperienza(e)}">${esc(e.titolo)}</a></h3><p>${esc(e.aula)} · ${esc(e.community)}</p>${note?`<p class="match-note">${esc(note)}</p>`:''}${vNote}${desc?`<p>${esc(desc)}</p>`:''}<p class="tags">${esc((e.eta||[]).join(' · '))} / ${esc((e.gruppo||[]).map(g=>groupLabels[g]||g).join(' · '))}<br>${esc((e.discipline||[]).join(' · '))}</p>${e.contributo?raccontatoDaHtml(e):`<p class="provenance">${esc(P(e.provenienza||''))}</p>`}<p><a href="${urlEsperienza(e)}">Apri la scheda →</a>${aulaEsiste(e.aula_id)?` · <a href="aula.html?id=${encodeURIComponent(e.aula_id)}">Vai all’aula →</a>`:''}</p></article>`;
 }
 
 // --- Contributi approvati (da /api/pubblicati: solo approvati, senza audio né contatti) ---
@@ -251,7 +257,7 @@ function normalizzaVoci(data){
 }
 async function init(){
   if(!$('#map') && !$('#archive-filters') && !$('#story-form')) return;
-  const [data, geo, communities, approvati] = await Promise.all([...['esperienze.json','luoghi.geojson','comunita.json'].map(x=>fetch(x).then(r=>{if(!r.ok) throw Error(x); return r.json();})), $('#story-form')?Promise.resolve([]):fetchApproved()]);
+  const [data, geo, communities, approvati] = await Promise.all([...['/esperienze.json','/luoghi.geojson','/comunita.json'].map(x=>fetch(x).then(r=>{if(!r.ok) throw Error(x); return r.json();})), $('#story-form')?Promise.resolve([]):fetchApproved()]);
   mergeApproved(approvati, data, geo, communities);
   nascondiComunita(data, geo, communities);
   normalizzaVoci(data);
@@ -284,7 +290,7 @@ async function init(){
     $('#archive-filters').innerHTML = `<div class="filter-row filtri-vista"><div class="field grow"><label for="search">Cerca</label><input id="search" type="search" placeholder="albero, ascolto, piazza…"></div>${fields.filter(f=>f[3]).map(sel).join('')}<div class="field field-altri"><button type="button" class="altri-btn" id="altri-btn" aria-expanded="false" aria-controls="altri-filtri">Altri filtri <span class="altri-n" id="altri-n"></span><span class="acc-i" aria-hidden="true"></span></button></div></div><div class="filter-row filtri-altri" id="altri-filtri" hidden>${fields.filter(f=>!f[3]).map(sel).join('')}</div>`;
     $('#altri-btn').addEventListener('click', ()=>{ const b=$('#altri-btn'), on=b.getAttribute('aria-expanded')!=='true'; b.setAttribute('aria-expanded', String(on)); $('#altri-filtri').hidden=!on; });
     const aperti=new Map(); // scelta esplicita di chi legge: id percorso → aperto sì/no
-    const cells=(e,extra='')=>`<td class="c-tipo">${etichettaScheda(e)}</td><td class="c-titolo"><strong><a href="esperienza.html?id=${encodeURIComponent(e.id)}">${esc(e.titolo)}</a></strong>${metaPercorso(e)}${extra}<div class="provenance">${esc(P(e.descrizione||''))}</div></td><td class="c-aula">${esc(e.aula||'')}</td><td class="c-com">${esc(e.community||'')}</td><td class="c-eta">${esc((e.eta||[]).join(', '))}</td><td class="c-disc">${esc((e.discipline||[]).join(', '))}</td><td class="c-prov provenance">${e.contributo?raccontatoDaHtml(e):esc(P(e.provenienza||''))}</td>`;
+    const cells=(e,extra='')=>`<td class="c-tipo">${etichettaScheda(e)}</td><td class="c-titolo"><strong><a href="${urlEsperienza(e)}">${esc(e.titolo)}</a></strong>${metaPercorso(e)}${extra}<div class="provenance">${esc(P(e.descrizione||''))}</div></td><td class="c-aula">${esc(e.aula||'')}</td><td class="c-com">${esc(e.community||'')}</td><td class="c-eta">${esc((e.eta||[]).join(', '))}</td><td class="c-disc">${esc((e.discipline||[]).join(', '))}</td><td class="c-prov provenance">${e.contributo?raccontatoDaHtml(e):esc(P(e.provenienza||''))}</td>`;
     const row=e=>`<tr>${cells(e)}</tr>`;
     const render=()=>{
       const q=$('#search').value.toLocaleLowerCase().trim();
@@ -522,7 +528,7 @@ async function init(){
       if(!vids.length && (p.video||[]).length){
         (p.video||[]).forEach(u=>{ const id=ytIdFrom(u); vids.push({id, embed:u, url:id?`https://www.youtube.com/watch?v=${id}`:u, titolo:'Video del luogo'}); });
       }
-      const list=(arr, label)=> arr.length ? `<section class="panel-group"><h3>${esc(label)}</h3><ul class="panel-esp">${arr.map(e=>`<li><a href="esperienza.html?id=${encodeURIComponent(e.id)}">${etichettaScheda(e)} ${esc(e.titolo)}</a></li>`).join('')}</ul></section>` : '';
+      const list=(arr, label)=> arr.length ? `<section class="panel-group"><h3>${esc(label)}</h3><ul class="panel-esp">${arr.map(e=>`<li><a href="${urlEsperienza(e)}">${etichettaScheda(e)} ${esc(e.titolo)}</a></li>`).join('')}</ul></section>` : '';
       $('#place-panel').innerHTML = `
         <button type="button" class="panel-close" id="panel-close" aria-label="Chiudi">×</button>
         <div><p class="kicker">${esc(p.community)} · aula all’aperto</p><h2>${esc(p.name)}</h2></div>
@@ -647,7 +653,7 @@ function segnaNoindex(){
 }
 
 async function loadProtoData(){
-  const [data, geo, communities, approvati] = await Promise.all([...['esperienze.json','luoghi.geojson','comunita.json'].map(x=>fetch(x).then(r=>{if(!r.ok) throw Error(x); return r.json();})), fetchApproved()]);
+  const [data, geo, communities, approvati] = await Promise.all([...['/esperienze.json','/luoghi.geojson','/comunita.json'].map(x=>fetch(x).then(r=>{if(!r.ok) throw Error(x); return r.json();})), fetchApproved()]);
   mergeApproved(approvati, data, geo, communities);
   nascondiComunita(data, geo, communities);
   normalizzaVoci(data);
@@ -713,7 +719,7 @@ window.initAulaPage = async function(){
         ${related.length ? related.map(e=>card(e)).join('') : '<p class="muted">Non ci sono ancora esperienze documentate proprio in questa aula.</p>'}
       </section>
       ${relatedUda.length ? `<section class="detail-block"><h2>Percorsi che passano di qui</h2>${relatedUda.map(e=>card(e, (e.tappe||[]).some(t=>t.aula_id===id)?'Questa aula è una tappa del percorso':'Aula collegata all’esperienza')).join('')}</section>` : ''}
-      ${matBimbi.length ? `<section class="detail-block"><h2>I materiali dei bambini</h2><div class="uda-gallery">${matBimbi.slice(0,8).map(m=>`<figure class="uda-mat"><a href="esperienza.html?id=${encodeURIComponent(m.esp.id)}#materiali-bambini"><img src="${esc(m.immagine)}" alt="${esc(m.titolo||'')}" loading="lazy"></a><figcaption><strong>${esc(m.titolo||'')}</strong><br><span class="provenance">${esc(m.esp.titolo)}</span></figcaption></figure>`).join('')}</div></section>` : ''}
+      ${matBimbi.length ? `<section class="detail-block"><h2>I materiali dei bambini</h2><div class="uda-gallery">${matBimbi.slice(0,8).map(m=>`<figure class="uda-mat"><a href="${urlEsperienza(m.esp)}#materiali-bambini"><img src="${esc(m.immagine)}" alt="${esc(m.titolo||'')}" loading="lazy"></a><figcaption><strong>${esc(m.titolo||'')}</strong><br><span class="provenance">${esc(m.esp.titolo)}</span></figcaption></figure>`).join('')}</div></section>` : ''}
       ${sameTipo.length ? `<section class="detail-block"><h2>Esperienze dello stesso tipo di aula</h2><p class="match-note">Spunti da altri luoghi dello stesso tipo: da adattare, non esperienze già svolte qui.</p>${sameTipo.slice(0,6).map(e=>card(e, 'Stesso tipo di aula')).join('')}</section>` : ''}
       <section class="detail-block">
         <h2>Contribuisci</h2>
@@ -818,7 +824,7 @@ function udaManifesto(e){
   if(!voci.length) return '';
   return `<div class="uda-manifesto"><p class="kicker">Con il manifesto della Strada</p>${voci.map(([l,t])=>`<h3 class="uda-sub">${esc(l)}</h3>${udaParagrafi(t)}`).join('')}</div>`;
 }
-function linkTappa(t, data){ const x=data.find(d=>d.id===t.esperienza_id); return x?`esperienza.html?id=${encodeURIComponent(x.id)}`:`aula.html?id=${encodeURIComponent(t.aula_id)}`; }
+function linkTappa(t, data){ const x=data.find(d=>d.id===t.esperienza_id); return x?urlEsperienza(x):`aula.html?id=${encodeURIComponent(t.aula_id)}`; }
 // Rimando chiaro dalla tappa al suo percorso (UDA o proposta), con tappa precedente e successiva
 function udaTappaNav(e, data){
   if(!e.percorso_uda) return '';
@@ -827,7 +833,7 @@ function udaTappaNav(e, data){
   const tl=u.tappe||[]; const i=tl.findIndex(t=>t.esperienza_id===e.id);
   const n=e.percorso_uda.tappa||(i>=0?i+1:'');
   const prev=i>0?tl[i-1]:null, next=(i>=0&&i<tl.length-1)?tl[i+1]:null;
-  const uUrl=`esperienza.html?id=${encodeURIComponent(u.id)}`;
+  const uUrl=urlEsperienza(u);
   return `<nav class="tappa-nav" aria-label="Il percorso di questa tappa">
     <p class="kicker">Tappa ${esc(n)} di ${tl.length}</p>
     <p>Questa scheda è una sosta del percorso <a href="${uUrl}"><strong>${esc(u.titolo)}</strong></a> ${etichettaScheda(u)}. Domanda, discipline, valutazione e lettura dell’uscita intera sono nella scheda del percorso.</p>
@@ -1064,7 +1070,7 @@ function testaScheda(e, data, k, sintesi){
   const comNome=String(e.community||'').replace(' · Il paesaggio che sono io','');
   const meta=[comNome?comLink(e.community,comNome):'', ...[(e.eta||[]).join(', '), qb, (e.tappe||[]).length?`percorso · ${e.tappe.length} tappe`:''].map(esc)].filter(Boolean).join(' · ');
   const foto=(e.foto||[]).filter(Boolean);
-  return `<nav class="crumbs" aria-label="Percorso"><a href="archivio.html">Archivio</a><span>›</span>${u?`<a href="esperienza.html?id=${encodeURIComponent(u.id)}">${esc(u.titolo)}</a><span>›</span>`:''}<strong>${esc(e.titolo)}</strong></nav>
+  return `<nav class="crumbs" aria-label="Percorso"><a href="archivio.html">Archivio</a><span>›</span>${u?`<a href="${urlEsperienza(u)}">${esc(u.titolo)}</a><span>›</span>`:''}<strong>${esc(e.titolo)}</strong></nav>
     <header class="scheda-testa">
       <p class="scheda-etichetta">${etichettaTesta(e)}${meta?`<span class="scheda-meta">${meta}</span>`:''}</p>
       <h1 class="page-title scheda-titolo">${esc(e.titolo)}</h1>
@@ -1145,14 +1151,30 @@ function attivaScheda(root){
 
 window.initEspPage = async function(){
   const root = $('#esp-root'); if(!root) return;
-  const id = new URLSearchParams(location.search).get('id');
+  const id = new URLSearchParams(location.search).get('id') || root.getAttribute('data-esperienza-id');
   if(!id){ segnaNoindex(); root.innerHTML = '<p class="notice">Manca l’identificativo dell’esperienza.</p>'; return; }
+  if((location.pathname.endsWith('/esperienza.html') || location.pathname.endsWith('/esperienza')) && new URLSearchParams(location.search).get('genera') !== '1'){
+    const statica = root.getAttribute('data-esperienza-id');
+    if(!statica && id && !String(id).startsWith('contrib-')){
+      try{
+        const {data} = await loadProtoData();
+        const trovata = data.find(x => x.id === id);
+        if(trovata && !trovata.contributo){
+          location.replace('/esperienze/' + encodeURIComponent(id) + '/' + location.hash);
+          return;
+        }
+      }catch(err){ console.error(err); }
+    }
+  }
   try{
     const {data} = await loadProtoData();
     const e = data.find(x => x.id === id);
     if(!e){ segnaNoindex(); root.innerHTML = '<p class="notice">Esperienza non trovata in archivio.</p>'; return; }
     document.title = `${e.titolo} · La Strada dei Bambini`;
-    root.innerHTML = e.modello ? renderUda(e, data) : renderContributo(e, data);
+    const giaStatica = root.getAttribute('data-esperienza-id') === id && root.querySelector('h1');
+    if(!giaStatica){
+      root.innerHTML = e.modello ? renderUda(e, data) : renderContributo(e, data);
+    }
     root.classList.add('scheda-pagina');
     attivaScheda(root);
   }catch(err){
