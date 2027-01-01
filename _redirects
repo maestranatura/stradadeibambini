@@ -19,28 +19,28 @@
 /siracusa/schede/index.html /archivio.html 301
 /siracusa/schede/modello /archivio.html 301
 /siracusa/schede/modello.html /archivio.html 301
-/siracusa/schede/quarte-orecchio /esperienze/quarte-orecchi/o/ 301
-/siracusa/schede/quarte-orecchio.html /esperienze/quarte-orecchi/o/ 301
-/siracusa/schede/terza-piazza-minerva /esperienze/terza-piazza-minerv/a/ 301
-/siracusa/schede/terza-piazza-minerva.html /esperienze/terza-piazza-minerv/a/ 301
-/siracusa/schede/seconda-duomo /esperienze/seconda-duom/o/ 301
-/siracusa/schede/seconda-duomo.html /esperienze/seconda-duom/o/ 301
-/siracusa/schede/terza-fonte-aretusa /esperienze/terza-fonte-aretus/a/ 301
-/siracusa/schede/terza-fonte-aretusa.html /esperienze/terza-fonte-aretus/a/ 301
-/siracusa/schede/terza-fontana-diana /esperienze/terza-fontana-dian/a/ 301
-/siracusa/schede/terza-fontana-diana.html /esperienze/terza-fontana-dian/a/ 301
-/siracusa/schede/quarte-fonte-aretusa /esperienze/quarte-fonte-aretus/a/ 301
-/siracusa/schede/quarte-fonte-aretusa.html /esperienze/quarte-fonte-aretus/a/ 301
-/siracusa/schede/quarte-monumento-archimede /esperienze/quarte-monumento-archimed/e/ 301
-/siracusa/schede/quarte-monumento-archimede.html /esperienze/quarte-monumento-archimed/e/ 301
-/siracusa/schede/quarte-ciane /esperienze/quarte-cian/e/ 301
-/siracusa/schede/quarte-ciane.html /esperienze/quarte-cian/e/ 301
-/siracusa/schede/seconda-giudecca /esperienze/seconda-giudecc/a/ 301
-/siracusa/schede/seconda-giudecca.html /esperienze/seconda-giudecc/a/ 301
-/siracusa/schede/seconda-maniace /esperienze/seconda-maniac/e/ 301
-/siracusa/schede/seconda-maniace.html /esperienze/seconda-maniac/e/ 301
-/siracusa/schede/seconda-vermexio /esperienze/seconda-vermexi/o/ 301
-/siracusa/schede/seconda-vermexio.html /esperienze/seconda-vermexi/o/ 301
+/siracusa/schede/quarte-orecchio /esperienze/quarte-orecchio/ 301
+/siracusa/schede/quarte-orecchio.html /esperienze/quarte-orecchio/ 301
+/siracusa/schede/terza-piazza-minerva /esperienze/terza-piazza-minerva/ 301
+/siracusa/schede/terza-piazza-minerva.html /esperienze/terza-piazza-minerva/ 301
+/siracusa/schede/seconda-duomo /esperienze/seconda-duomo/ 301
+/siracusa/schede/seconda-duomo.html /esperienze/seconda-duomo/ 301
+/siracusa/schede/terza-fonte-aretusa /esperienze/terza-fonte-aretusa/ 301
+/siracusa/schede/terza-fonte-aretusa.html /esperienze/terza-fonte-aretusa/ 301
+/siracusa/schede/terza-fontana-diana /esperienze/terza-fontana-diana/ 301
+/siracusa/schede/terza-fontana-diana.html /esperienze/terza-fontana-diana/ 301
+/siracusa/schede/quarte-fonte-aretusa /esperienze/quarte-fonte-aretusa/ 301
+/siracusa/schede/quarte-fonte-aretusa.html /esperienze/quarte-fonte-aretusa/ 301
+/siracusa/schede/quarte-monumento-archimede /esperienze/quarte-monumento-archimede/ 301
+/siracusa/schede/quarte-monumento-archimede.html /esperienze/quarte-monumento-archimede/ 301
+/siracusa/schede/quarte-ciane /esperienze/quarte-ciane/ 301
+/siracusa/schede/quarte-ciane.html /esperienze/quarte-ciane/ 301
+/siracusa/schede/seconda-giudecca /esperienze/seconda-giudecca/ 301
+/siracusa/schede/seconda-giudecca.html /esperienze/seconda-giudecca/ 301
+/siracusa/schede/seconda-maniace /esperienze/seconda-maniace/ 301
+/siracusa/schede/seconda-maniace.html /esperienze/seconda-maniace/ 301
+/siracusa/schede/seconda-vermexio /esperienze/seconda-vermexio/ 301
+/siracusa/schede/seconda-vermexio.html /esperienze/seconda-vermexio/ 301
 
 # Old map entry points (folder kept for /mappa/foto/* assets)
 /mappa                  /mappa.html 301
@@ -67,238 +67,238 @@
 
 # SPA-ish query pages stay as real files; 404 fallback
 # Pagine statiche delle esperienze
-/esperienza.html id=due-mattine-parco /esperienze/due-mattine-parco/ 301
-/esperienza id=due-mattine-parco /esperienze/due-mattine-parco/ 301
-/esperienza.html id=giornata-alberi-via-ladri /esperienze/giornata-alberi-via-ladri/ 301
-/esperienza id=giornata-alberi-via-ladri /esperienze/giornata-alberi-via-ladri/ 301
-/esperienza.html id=maurinaldo-golem /esperienze/maurinaldo-golem/ 301
-/esperienza id=maurinaldo-golem /esperienze/maurinaldo-golem/ 301
-/esperienza.html id=il-mio-paese /esperienze/il-mio-paese/ 301
-/esperienza id=il-mio-paese /esperienze/il-mio-paese/ 301
-/esperienza.html id=diventare-albero /esperienze/diventare-albero/ 301
-/esperienza id=diventare-albero /esperienze/diventare-albero/ 301
-/esperienza.html id=misbrigo /esperienze/misbrigo/ 301
-/esperienza id=misbrigo /esperienze/misbrigo/ 301
-/esperienza.html id=quattro-amici /esperienze/quattro-amici/ 301
-/esperienza id=quattro-amici /esperienze/quattro-amici/ 301
-/esperienza.html id=marziano-botrugno /esperienze/marziano-botrugno/ 301
-/esperienza id=marziano-botrugno /esperienze/marziano-botrugno/ 301
-/esperienza.html id=terra-sotto-piedi /esperienze/terra-sotto-piedi/ 301
-/esperienza id=terra-sotto-piedi /esperienze/terra-sotto-piedi/ 301
-/esperienza.html id=botrugno-casa-mia /esperienze/botrugno-casa-mia/ 301
-/esperienza id=botrugno-casa-mia /esperienze/botrugno-casa-mia/ 301
-/esperienza.html id=frazioni-re-intero /esperienze/frazioni-re-intero/ 301
-/esperienza id=frazioni-re-intero /esperienze/frazioni-re-intero/ 301
-/esperienza.html id=diventare-vento /esperienze/diventare-vento/ 301
-/esperienza id=diventare-vento /esperienze/diventare-vento/ 301
-/esperienza.html id=valdo-31 /esperienze/valdo-31/ 301
-/esperienza id=valdo-31 /esperienze/valdo-31/ 301
-/esperienza.html id=valdo-54 /esperienze/valdo-54/ 301
-/esperienza id=valdo-54 /esperienze/valdo-54/ 301
-/esperienza.html id=valdo-56 /esperienze/valdo-56/ 301
-/esperienza id=valdo-56 /esperienze/valdo-56/ 301
-/esperienza.html id=valdo-61 /esperienze/valdo-61/ 301
-/esperienza id=valdo-61 /esperienze/valdo-61/ 301
-/esperienza.html id=valdo-63 /esperienze/valdo-63/ 301
-/esperienza id=valdo-63 /esperienze/valdo-63/ 301
-/esperienza.html id=valdo-69 /esperienze/valdo-69/ 301
-/esperienza id=valdo-69 /esperienze/valdo-69/ 301
-/esperienza.html id=valdo-92 /esperienze/valdo-92/ 301
-/esperienza id=valdo-92 /esperienze/valdo-92/ 301
-/esperienza.html id=valdo-109 /esperienze/valdo-109/ 301
-/esperienza id=valdo-109 /esperienze/valdo-109/ 301
-/esperienza.html id=valdo-110 /esperienze/valdo-110/ 301
-/esperienza id=valdo-110 /esperienze/valdo-110/ 301
-/esperienza.html id=valdo-111 /esperienze/valdo-111/ 301
-/esperienza id=valdo-111 /esperienze/valdo-111/ 301
-/esperienza.html id=valdo-112 /esperienze/valdo-112/ 301
-/esperienza id=valdo-112 /esperienze/valdo-112/ 301
-/esperienza.html id=valdo-113 /esperienze/valdo-113/ 301
-/esperienza id=valdo-113 /esperienze/valdo-113/ 301
-/esperienza.html id=valdo-114 /esperienze/valdo-114/ 301
-/esperienza id=valdo-114 /esperienze/valdo-114/ 301
-/esperienza.html id=valdo-116 /esperienze/valdo-116/ 301
-/esperienza id=valdo-116 /esperienze/valdo-116/ 301
-/esperienza.html id=valdo-117 /esperienze/valdo-117/ 301
-/esperienza id=valdo-117 /esperienze/valdo-117/ 301
-/esperienza.html id=valdo-119 /esperienze/valdo-119/ 301
-/esperienza id=valdo-119 /esperienze/valdo-119/ 301
-/esperienza.html id=valdo-120 /esperienze/valdo-120/ 301
-/esperienza id=valdo-120 /esperienze/valdo-120/ 301
-/esperienza.html id=valdo-121 /esperienze/valdo-121/ 301
-/esperienza id=valdo-121 /esperienze/valdo-121/ 301
-/esperienza.html id=valdo-123 /esperienze/valdo-123/ 301
-/esperienza id=valdo-123 /esperienze/valdo-123/ 301
-/esperienza.html id=valdo-126 /esperienze/valdo-126/ 301
-/esperienza id=valdo-126 /esperienze/valdo-126/ 301
-/esperienza.html id=valdo-127 /esperienze/valdo-127/ 301
-/esperienza id=valdo-127 /esperienze/valdo-127/ 301
-/esperienza.html id=valdo-128 /esperienze/valdo-128/ 301
-/esperienza id=valdo-128 /esperienze/valdo-128/ 301
-/esperienza.html id=valdo-129 /esperienze/valdo-129/ 301
-/esperienza id=valdo-129 /esperienze/valdo-129/ 301
-/esperienza.html id=valdo-130 /esperienze/valdo-130/ 301
-/esperienza id=valdo-130 /esperienze/valdo-130/ 301
-/esperienza.html id=valdo-131 /esperienze/valdo-131/ 301
-/esperienza id=valdo-131 /esperienze/valdo-131/ 301
-/esperienza.html id=valdo-132 /esperienze/valdo-132/ 301
-/esperienza id=valdo-132 /esperienze/valdo-132/ 301
-/esperienza.html id=valdo-134 /esperienze/valdo-134/ 301
-/esperienza id=valdo-134 /esperienze/valdo-134/ 301
-/esperienza.html id=valdo-142 /esperienze/valdo-142/ 301
-/esperienza id=valdo-142 /esperienze/valdo-142/ 301
-/esperienza.html id=valdo-143 /esperienze/valdo-143/ 301
-/esperienza id=valdo-143 /esperienze/valdo-143/ 301
-/esperienza.html id=valdo-145 /esperienze/valdo-145/ 301
-/esperienza id=valdo-145 /esperienze/valdo-145/ 301
-/esperienza.html id=valdo-146 /esperienze/valdo-146/ 301
-/esperienza id=valdo-146 /esperienze/valdo-146/ 301
-/esperienza.html id=valdo-147 /esperienze/valdo-147/ 301
-/esperienza id=valdo-147 /esperienze/valdo-147/ 301
-/esperienza.html id=valdo-151 /esperienze/valdo-151/ 301
-/esperienza id=valdo-151 /esperienze/valdo-151/ 301
-/esperienza.html id=valdo-153 /esperienze/valdo-153/ 301
-/esperienza id=valdo-153 /esperienze/valdo-153/ 301
-/esperienza.html id=valdo-158 /esperienze/valdo-158/ 301
-/esperienza id=valdo-158 /esperienze/valdo-158/ 301
-/esperienza.html id=valdo-159 /esperienze/valdo-159/ 301
-/esperienza id=valdo-159 /esperienze/valdo-159/ 301
-/esperienza.html id=valdo-160 /esperienze/valdo-160/ 301
-/esperienza id=valdo-160 /esperienze/valdo-160/ 301
-/esperienza.html id=valdo-161 /esperienze/valdo-161/ 301
-/esperienza id=valdo-161 /esperienze/valdo-161/ 301
-/esperienza.html id=valdo-162 /esperienze/valdo-162/ 301
-/esperienza id=valdo-162 /esperienze/valdo-162/ 301
-/esperienza.html id=valdo-163 /esperienze/valdo-163/ 301
-/esperienza id=valdo-163 /esperienze/valdo-163/ 301
-/esperienza.html id=valdo-165 /esperienze/valdo-165/ 301
-/esperienza id=valdo-165 /esperienze/valdo-165/ 301
-/esperienza.html id=valdo-166 /esperienze/valdo-166/ 301
-/esperienza id=valdo-166 /esperienze/valdo-166/ 301
-/esperienza.html id=valdo-167 /esperienze/valdo-167/ 301
-/esperienza id=valdo-167 /esperienze/valdo-167/ 301
-/esperienza.html id=valdo-169 /esperienze/valdo-169/ 301
-/esperienza id=valdo-169 /esperienze/valdo-169/ 301
-/esperienza.html id=valdo-170 /esperienze/valdo-170/ 301
-/esperienza id=valdo-170 /esperienze/valdo-170/ 301
-/esperienza.html id=valdo-172 /esperienze/valdo-172/ 301
-/esperienza id=valdo-172 /esperienze/valdo-172/ 301
-/esperienza.html id=valdo-173 /esperienze/valdo-173/ 301
-/esperienza id=valdo-173 /esperienze/valdo-173/ 301
-/esperienza.html id=valdo-174 /esperienze/valdo-174/ 301
-/esperienza id=valdo-174 /esperienze/valdo-174/ 301
-/esperienza.html id=valdo-175 /esperienze/valdo-175/ 301
-/esperienza id=valdo-175 /esperienze/valdo-175/ 301
-/esperienza.html id=valdo-176 /esperienze/valdo-176/ 301
-/esperienza id=valdo-176 /esperienze/valdo-176/ 301
-/esperienza.html id=valdo-177 /esperienze/valdo-177/ 301
-/esperienza id=valdo-177 /esperienze/valdo-177/ 301
-/esperienza.html id=valdo-179 /esperienze/valdo-179/ 301
-/esperienza id=valdo-179 /esperienze/valdo-179/ 301
-/esperienza.html id=valdo-180 /esperienze/valdo-180/ 301
-/esperienza id=valdo-180 /esperienze/valdo-180/ 301
-/esperienza.html id=valdo-182 /esperienze/valdo-182/ 301
-/esperienza id=valdo-182 /esperienze/valdo-182/ 301
-/esperienza.html id=valdo-194 /esperienze/valdo-194/ 301
-/esperienza id=valdo-194 /esperienze/valdo-194/ 301
-/esperienza.html id=valdo-202 /esperienze/valdo-202/ 301
-/esperienza id=valdo-202 /esperienze/valdo-202/ 301
-/esperienza.html id=quarte-orecchio /esperienze/quarte-orecchio/ 301
-/esperienza id=quarte-orecchio /esperienze/quarte-orecchio/ 301
-/esperienza.html id=terza-piazza-minerva /esperienze/terza-piazza-minerva/ 301
-/esperienza id=terza-piazza-minerva /esperienze/terza-piazza-minerva/ 301
-/esperienza.html id=seconda-duomo /esperienze/seconda-duomo/ 301
-/esperienza id=seconda-duomo /esperienze/seconda-duomo/ 301
-/esperienza.html id=terza-fonte-aretusa /esperienze/terza-fonte-aretusa/ 301
-/esperienza id=terza-fonte-aretusa /esperienze/terza-fonte-aretusa/ 301
-/esperienza.html id=terza-fontana-diana /esperienze/terza-fontana-diana/ 301
-/esperienza id=terza-fontana-diana /esperienze/terza-fontana-diana/ 301
-/esperienza.html id=quarte-fonte-aretusa /esperienze/quarte-fonte-aretusa/ 301
-/esperienza id=quarte-fonte-aretusa /esperienze/quarte-fonte-aretusa/ 301
-/esperienza.html id=quarte-monumento-archimede /esperienze/quarte-monumento-archimede/ 301
-/esperienza id=quarte-monumento-archimede /esperienze/quarte-monumento-archimede/ 301
-/esperienza.html id=quarte-ciane /esperienze/quarte-ciane/ 301
-/esperienza id=quarte-ciane /esperienze/quarte-ciane/ 301
-/esperienza.html id=seconda-giudecca /esperienze/seconda-giudecca/ 301
-/esperienza id=seconda-giudecca /esperienze/seconda-giudecca/ 301
-/esperienza.html id=seconda-maniace /esperienze/seconda-maniace/ 301
-/esperienza id=seconda-maniace /esperienze/seconda-maniace/ 301
-/esperienza.html id=seconda-vermexio /esperienze/seconda-vermexio/ 301
-/esperienza id=seconda-vermexio /esperienze/seconda-vermexio/ 301
-/esperienza.html id=valdo-58-castagno /esperienze/valdo-58-castagno/ 301
-/esperienza id=valdo-58-castagno /esperienze/valdo-58-castagno/ 301
-/esperienza.html id=valdo-uda-san-pietro /esperienze/valdo-uda-san-pietro/ 301
-/esperienza id=valdo-uda-san-pietro /esperienze/valdo-uda-san-pietro/ 301
-/esperienza.html id=valdo-uda-bigolino /esperienze/valdo-uda-bigolino/ 301
-/esperienza id=valdo-uda-bigolino /esperienze/valdo-uda-bigolino/ 301
-/esperienza.html id=valdo-uda-guia /esperienze/valdo-uda-guia/ 301
-/esperienza id=valdo-uda-guia /esperienze/valdo-uda-guia/ 301
-/esperienza.html id=valdo-uda-santo-stefano /esperienze/valdo-uda-santo-stefano/ 301
-/esperienza id=valdo-uda-santo-stefano /esperienze/valdo-uda-santo-stefano/ 301
-/esperienza.html id=proposta-salento-3 /esperienze/proposta-salento-3/ 301
-/esperienza id=proposta-salento-3 /esperienze/proposta-salento-3/ 301
-/esperienza.html id=proposta-salento-57 /esperienze/proposta-salento-57/ 301
-/esperienza id=proposta-salento-57 /esperienze/proposta-salento-57/ 301
-/esperienza.html id=proposta-valdo-100 /esperienze/proposta-valdo-100/ 301
-/esperienza id=proposta-valdo-100 /esperienze/proposta-valdo-100/ 301
-/esperienza.html id=proposta-valdo-101 /esperienze/proposta-valdo-101/ 301
-/esperienza id=proposta-valdo-101 /esperienze/proposta-valdo-101/ 301
-/esperienza.html id=proposta-valdo-102 /esperienze/proposta-valdo-102/ 301
-/esperienza id=proposta-valdo-102 /esperienze/proposta-valdo-102/ 301
-/esperienza.html id=proposta-valdo-103 /esperienze/proposta-valdo-103/ 301
-/esperienza id=proposta-valdo-103 /esperienze/proposta-valdo-103/ 301
-/esperienza.html id=proposta-valdo-105 /esperienze/proposta-valdo-105/ 301
-/esperienza id=proposta-valdo-105 /esperienze/proposta-valdo-105/ 301
-/esperienza.html id=proposta-valdo-107 /esperienze/proposta-valdo-107/ 301
-/esperienza id=proposta-valdo-107 /esperienze/proposta-valdo-107/ 301
-/esperienza.html id=valdo-55-flavescenza /esperienze/valdo-55-flavescenza/ 301
-/esperienza id=valdo-55-flavescenza /esperienze/valdo-55-flavescenza/ 301
-/esperienza.html id=proposta-valdo-57 /esperienze/proposta-valdo-57/ 301
-/esperienza id=proposta-valdo-57 /esperienze/proposta-valdo-57/ 301
-/esperienza.html id=proposta-valdo-59 /esperienze/proposta-valdo-59/ 301
-/esperienza id=proposta-valdo-59 /esperienze/proposta-valdo-59/ 301
-/esperienza.html id=proposta-valdo-64 /esperienze/proposta-valdo-64/ 301
-/esperienza id=proposta-valdo-64 /esperienze/proposta-valdo-64/ 301
-/esperienza.html id=proposta-valdo-65 /esperienze/proposta-valdo-65/ 301
-/esperienza id=proposta-valdo-65 /esperienze/proposta-valdo-65/ 301
-/esperienza.html id=proposta-valdo-66 /esperienze/proposta-valdo-66/ 301
-/esperienza id=proposta-valdo-66 /esperienze/proposta-valdo-66/ 301
-/esperienza.html id=proposta-valdo-68 /esperienze/proposta-valdo-68/ 301
-/esperienza id=proposta-valdo-68 /esperienze/proposta-valdo-68/ 301
-/esperienza.html id=proposta-valdo-74 /esperienze/proposta-valdo-74/ 301
-/esperienza id=proposta-valdo-74 /esperienze/proposta-valdo-74/ 301
-/esperienza.html id=proposta-valdo-80 /esperienze/proposta-valdo-80/ 301
-/esperienza id=proposta-valdo-80 /esperienze/proposta-valdo-80/ 301
-/esperienza.html id=proposta-valdo-88 /esperienze/proposta-valdo-88/ 301
-/esperienza id=proposta-valdo-88 /esperienze/proposta-valdo-88/ 301
-/esperienza.html id=proposta-valdo-90 /esperienze/proposta-valdo-90/ 301
-/esperienza id=proposta-valdo-90 /esperienze/proposta-valdo-90/ 301
-/esperienza.html id=proposta-valdo-91 /esperienze/proposta-valdo-91/ 301
-/esperienza id=proposta-valdo-91 /esperienze/proposta-valdo-91/ 301
-/esperienza.html id=proposta-valdo-93 /esperienze/proposta-valdo-93/ 301
-/esperienza id=proposta-valdo-93 /esperienze/proposta-valdo-93/ 301
-/esperienza.html id=proposta-valdo-94 /esperienze/proposta-valdo-94/ 301
-/esperienza id=proposta-valdo-94 /esperienze/proposta-valdo-94/ 301
-/esperienza.html id=proposta-valdo-95 /esperienze/proposta-valdo-95/ 301
-/esperienza id=proposta-valdo-95 /esperienze/proposta-valdo-95/ 301
-/esperienza.html id=proposta-valdo-97 /esperienze/proposta-valdo-97/ 301
-/esperienza id=proposta-valdo-97 /esperienze/proposta-valdo-97/ 301
-/esperienza.html id=proposta-valdo-98 /esperienze/proposta-valdo-98/ 301
-/esperienza id=proposta-valdo-98 /esperienze/proposta-valdo-98/ 301
-/esperienza.html id=proposta-valdo-99 /esperienze/proposta-valdo-99/ 301
-/esperienza id=proposta-valdo-99 /esperienze/proposta-valdo-99/ 301
-/esperienza.html id=una-poesia-sulla-sabbia /esperienze/una-poesia-sulla-sabbia/ 301
-/esperienza id=una-poesia-sulla-sabbia /esperienze/una-poesia-sulla-sabbia/ 301
-/esperienza.html id=il-ponte-che-guarda-barbana /esperienze/il-ponte-che-guarda-barbana/ 301
-/esperienza id=il-ponte-che-guarda-barbana /esperienze/il-ponte-che-guarda-barbana/ 301
-/esperienza.html id=un-borgo-tra-i-campi /esperienze/un-borgo-tra-i-campi/ 301
-/esperienza id=un-borgo-tra-i-campi /esperienze/un-borgo-tra-i-campi/ 301
-/esperienza.html id=dove-sta-il-nord /esperienze/dove-sta-il-nord/ 301
-/esperienza id=dove-sta-il-nord /esperienze/dove-sta-il-nord/ 301
-/esperienza.html id=i-guardiani-di-pietra /esperienze/i-guardiani-di-pietra/ 301
-/esperienza id=i-guardiani-di-pietra /esperienze/i-guardiani-di-pietra/ 301
-/esperienza.html id=l-isola-del-sole /esperienze/l-isola-del-sole/ 301
-/esperienza id=l-isola-del-sole /esperienze/l-isola-del-sole/ 301
+/esperienza.html id=due-mattine-parco /esperienze/due-mattine-parco/ 301!
+/esperienza id=due-mattine-parco /esperienze/due-mattine-parco/ 301!
+/esperienza.html id=giornata-alberi-via-ladri /esperienze/giornata-alberi-via-ladri/ 301!
+/esperienza id=giornata-alberi-via-ladri /esperienze/giornata-alberi-via-ladri/ 301!
+/esperienza.html id=maurinaldo-golem /esperienze/maurinaldo-golem/ 301!
+/esperienza id=maurinaldo-golem /esperienze/maurinaldo-golem/ 301!
+/esperienza.html id=il-mio-paese /esperienze/il-mio-paese/ 301!
+/esperienza id=il-mio-paese /esperienze/il-mio-paese/ 301!
+/esperienza.html id=diventare-albero /esperienze/diventare-albero/ 301!
+/esperienza id=diventare-albero /esperienze/diventare-albero/ 301!
+/esperienza.html id=misbrigo /esperienze/misbrigo/ 301!
+/esperienza id=misbrigo /esperienze/misbrigo/ 301!
+/esperienza.html id=quattro-amici /esperienze/quattro-amici/ 301!
+/esperienza id=quattro-amici /esperienze/quattro-amici/ 301!
+/esperienza.html id=marziano-botrugno /esperienze/marziano-botrugno/ 301!
+/esperienza id=marziano-botrugno /esperienze/marziano-botrugno/ 301!
+/esperienza.html id=terra-sotto-piedi /esperienze/terra-sotto-piedi/ 301!
+/esperienza id=terra-sotto-piedi /esperienze/terra-sotto-piedi/ 301!
+/esperienza.html id=botrugno-casa-mia /esperienze/botrugno-casa-mia/ 301!
+/esperienza id=botrugno-casa-mia /esperienze/botrugno-casa-mia/ 301!
+/esperienza.html id=frazioni-re-intero /esperienze/frazioni-re-intero/ 301!
+/esperienza id=frazioni-re-intero /esperienze/frazioni-re-intero/ 301!
+/esperienza.html id=diventare-vento /esperienze/diventare-vento/ 301!
+/esperienza id=diventare-vento /esperienze/diventare-vento/ 301!
+/esperienza.html id=valdo-31 /esperienze/valdo-31/ 301!
+/esperienza id=valdo-31 /esperienze/valdo-31/ 301!
+/esperienza.html id=valdo-54 /esperienze/valdo-54/ 301!
+/esperienza id=valdo-54 /esperienze/valdo-54/ 301!
+/esperienza.html id=valdo-56 /esperienze/valdo-56/ 301!
+/esperienza id=valdo-56 /esperienze/valdo-56/ 301!
+/esperienza.html id=valdo-61 /esperienze/valdo-61/ 301!
+/esperienza id=valdo-61 /esperienze/valdo-61/ 301!
+/esperienza.html id=valdo-63 /esperienze/valdo-63/ 301!
+/esperienza id=valdo-63 /esperienze/valdo-63/ 301!
+/esperienza.html id=valdo-69 /esperienze/valdo-69/ 301!
+/esperienza id=valdo-69 /esperienze/valdo-69/ 301!
+/esperienza.html id=valdo-92 /esperienze/valdo-92/ 301!
+/esperienza id=valdo-92 /esperienze/valdo-92/ 301!
+/esperienza.html id=valdo-109 /esperienze/valdo-109/ 301!
+/esperienza id=valdo-109 /esperienze/valdo-109/ 301!
+/esperienza.html id=valdo-110 /esperienze/valdo-110/ 301!
+/esperienza id=valdo-110 /esperienze/valdo-110/ 301!
+/esperienza.html id=valdo-111 /esperienze/valdo-111/ 301!
+/esperienza id=valdo-111 /esperienze/valdo-111/ 301!
+/esperienza.html id=valdo-112 /esperienze/valdo-112/ 301!
+/esperienza id=valdo-112 /esperienze/valdo-112/ 301!
+/esperienza.html id=valdo-113 /esperienze/valdo-113/ 301!
+/esperienza id=valdo-113 /esperienze/valdo-113/ 301!
+/esperienza.html id=valdo-114 /esperienze/valdo-114/ 301!
+/esperienza id=valdo-114 /esperienze/valdo-114/ 301!
+/esperienza.html id=valdo-116 /esperienze/valdo-116/ 301!
+/esperienza id=valdo-116 /esperienze/valdo-116/ 301!
+/esperienza.html id=valdo-117 /esperienze/valdo-117/ 301!
+/esperienza id=valdo-117 /esperienze/valdo-117/ 301!
+/esperienza.html id=valdo-119 /esperienze/valdo-119/ 301!
+/esperienza id=valdo-119 /esperienze/valdo-119/ 301!
+/esperienza.html id=valdo-120 /esperienze/valdo-120/ 301!
+/esperienza id=valdo-120 /esperienze/valdo-120/ 301!
+/esperienza.html id=valdo-121 /esperienze/valdo-121/ 301!
+/esperienza id=valdo-121 /esperienze/valdo-121/ 301!
+/esperienza.html id=valdo-123 /esperienze/valdo-123/ 301!
+/esperienza id=valdo-123 /esperienze/valdo-123/ 301!
+/esperienza.html id=valdo-126 /esperienze/valdo-126/ 301!
+/esperienza id=valdo-126 /esperienze/valdo-126/ 301!
+/esperienza.html id=valdo-127 /esperienze/valdo-127/ 301!
+/esperienza id=valdo-127 /esperienze/valdo-127/ 301!
+/esperienza.html id=valdo-128 /esperienze/valdo-128/ 301!
+/esperienza id=valdo-128 /esperienze/valdo-128/ 301!
+/esperienza.html id=valdo-129 /esperienze/valdo-129/ 301!
+/esperienza id=valdo-129 /esperienze/valdo-129/ 301!
+/esperienza.html id=valdo-130 /esperienze/valdo-130/ 301!
+/esperienza id=valdo-130 /esperienze/valdo-130/ 301!
+/esperienza.html id=valdo-131 /esperienze/valdo-131/ 301!
+/esperienza id=valdo-131 /esperienze/valdo-131/ 301!
+/esperienza.html id=valdo-132 /esperienze/valdo-132/ 301!
+/esperienza id=valdo-132 /esperienze/valdo-132/ 301!
+/esperienza.html id=valdo-134 /esperienze/valdo-134/ 301!
+/esperienza id=valdo-134 /esperienze/valdo-134/ 301!
+/esperienza.html id=valdo-142 /esperienze/valdo-142/ 301!
+/esperienza id=valdo-142 /esperienze/valdo-142/ 301!
+/esperienza.html id=valdo-143 /esperienze/valdo-143/ 301!
+/esperienza id=valdo-143 /esperienze/valdo-143/ 301!
+/esperienza.html id=valdo-145 /esperienze/valdo-145/ 301!
+/esperienza id=valdo-145 /esperienze/valdo-145/ 301!
+/esperienza.html id=valdo-146 /esperienze/valdo-146/ 301!
+/esperienza id=valdo-146 /esperienze/valdo-146/ 301!
+/esperienza.html id=valdo-147 /esperienze/valdo-147/ 301!
+/esperienza id=valdo-147 /esperienze/valdo-147/ 301!
+/esperienza.html id=valdo-151 /esperienze/valdo-151/ 301!
+/esperienza id=valdo-151 /esperienze/valdo-151/ 301!
+/esperienza.html id=valdo-153 /esperienze/valdo-153/ 301!
+/esperienza id=valdo-153 /esperienze/valdo-153/ 301!
+/esperienza.html id=valdo-158 /esperienze/valdo-158/ 301!
+/esperienza id=valdo-158 /esperienze/valdo-158/ 301!
+/esperienza.html id=valdo-159 /esperienze/valdo-159/ 301!
+/esperienza id=valdo-159 /esperienze/valdo-159/ 301!
+/esperienza.html id=valdo-160 /esperienze/valdo-160/ 301!
+/esperienza id=valdo-160 /esperienze/valdo-160/ 301!
+/esperienza.html id=valdo-161 /esperienze/valdo-161/ 301!
+/esperienza id=valdo-161 /esperienze/valdo-161/ 301!
+/esperienza.html id=valdo-162 /esperienze/valdo-162/ 301!
+/esperienza id=valdo-162 /esperienze/valdo-162/ 301!
+/esperienza.html id=valdo-163 /esperienze/valdo-163/ 301!
+/esperienza id=valdo-163 /esperienze/valdo-163/ 301!
+/esperienza.html id=valdo-165 /esperienze/valdo-165/ 301!
+/esperienza id=valdo-165 /esperienze/valdo-165/ 301!
+/esperienza.html id=valdo-166 /esperienze/valdo-166/ 301!
+/esperienza id=valdo-166 /esperienze/valdo-166/ 301!
+/esperienza.html id=valdo-167 /esperienze/valdo-167/ 301!
+/esperienza id=valdo-167 /esperienze/valdo-167/ 301!
+/esperienza.html id=valdo-169 /esperienze/valdo-169/ 301!
+/esperienza id=valdo-169 /esperienze/valdo-169/ 301!
+/esperienza.html id=valdo-170 /esperienze/valdo-170/ 301!
+/esperienza id=valdo-170 /esperienze/valdo-170/ 301!
+/esperienza.html id=valdo-172 /esperienze/valdo-172/ 301!
+/esperienza id=valdo-172 /esperienze/valdo-172/ 301!
+/esperienza.html id=valdo-173 /esperienze/valdo-173/ 301!
+/esperienza id=valdo-173 /esperienze/valdo-173/ 301!
+/esperienza.html id=valdo-174 /esperienze/valdo-174/ 301!
+/esperienza id=valdo-174 /esperienze/valdo-174/ 301!
+/esperienza.html id=valdo-175 /esperienze/valdo-175/ 301!
+/esperienza id=valdo-175 /esperienze/valdo-175/ 301!
+/esperienza.html id=valdo-176 /esperienze/valdo-176/ 301!
+/esperienza id=valdo-176 /esperienze/valdo-176/ 301!
+/esperienza.html id=valdo-177 /esperienze/valdo-177/ 301!
+/esperienza id=valdo-177 /esperienze/valdo-177/ 301!
+/esperienza.html id=valdo-179 /esperienze/valdo-179/ 301!
+/esperienza id=valdo-179 /esperienze/valdo-179/ 301!
+/esperienza.html id=valdo-180 /esperienze/valdo-180/ 301!
+/esperienza id=valdo-180 /esperienze/valdo-180/ 301!
+/esperienza.html id=valdo-182 /esperienze/valdo-182/ 301!
+/esperienza id=valdo-182 /esperienze/valdo-182/ 301!
+/esperienza.html id=valdo-194 /esperienze/valdo-194/ 301!
+/esperienza id=valdo-194 /esperienze/valdo-194/ 301!
+/esperienza.html id=valdo-202 /esperienze/valdo-202/ 301!
+/esperienza id=valdo-202 /esperienze/valdo-202/ 301!
+/esperienza.html id=quarte-orecchio /esperienze/quarte-orecchio/ 301!
+/esperienza id=quarte-orecchio /esperienze/quarte-orecchio/ 301!
+/esperienza.html id=terza-piazza-minerva /esperienze/terza-piazza-minerva/ 301!
+/esperienza id=terza-piazza-minerva /esperienze/terza-piazza-minerva/ 301!
+/esperienza.html id=seconda-duomo /esperienze/seconda-duomo/ 301!
+/esperienza id=seconda-duomo /esperienze/seconda-duomo/ 301!
+/esperienza.html id=terza-fonte-aretusa /esperienze/terza-fonte-aretusa/ 301!
+/esperienza id=terza-fonte-aretusa /esperienze/terza-fonte-aretusa/ 301!
+/esperienza.html id=terza-fontana-diana /esperienze/terza-fontana-diana/ 301!
+/esperienza id=terza-fontana-diana /esperienze/terza-fontana-diana/ 301!
+/esperienza.html id=quarte-fonte-aretusa /esperienze/quarte-fonte-aretusa/ 301!
+/esperienza id=quarte-fonte-aretusa /esperienze/quarte-fonte-aretusa/ 301!
+/esperienza.html id=quarte-monumento-archimede /esperienze/quarte-monumento-archimede/ 301!
+/esperienza id=quarte-monumento-archimede /esperienze/quarte-monumento-archimede/ 301!
+/esperienza.html id=quarte-ciane /esperienze/quarte-ciane/ 301!
+/esperienza id=quarte-ciane /esperienze/quarte-ciane/ 301!
+/esperienza.html id=seconda-giudecca /esperienze/seconda-giudecca/ 301!
+/esperienza id=seconda-giudecca /esperienze/seconda-giudecca/ 301!
+/esperienza.html id=seconda-maniace /esperienze/seconda-maniace/ 301!
+/esperienza id=seconda-maniace /esperienze/seconda-maniace/ 301!
+/esperienza.html id=seconda-vermexio /esperienze/seconda-vermexio/ 301!
+/esperienza id=seconda-vermexio /esperienze/seconda-vermexio/ 301!
+/esperienza.html id=valdo-58-castagno /esperienze/valdo-58-castagno/ 301!
+/esperienza id=valdo-58-castagno /esperienze/valdo-58-castagno/ 301!
+/esperienza.html id=valdo-uda-san-pietro /esperienze/valdo-uda-san-pietro/ 301!
+/esperienza id=valdo-uda-san-pietro /esperienze/valdo-uda-san-pietro/ 301!
+/esperienza.html id=valdo-uda-bigolino /esperienze/valdo-uda-bigolino/ 301!
+/esperienza id=valdo-uda-bigolino /esperienze/valdo-uda-bigolino/ 301!
+/esperienza.html id=valdo-uda-guia /esperienze/valdo-uda-guia/ 301!
+/esperienza id=valdo-uda-guia /esperienze/valdo-uda-guia/ 301!
+/esperienza.html id=valdo-uda-santo-stefano /esperienze/valdo-uda-santo-stefano/ 301!
+/esperienza id=valdo-uda-santo-stefano /esperienze/valdo-uda-santo-stefano/ 301!
+/esperienza.html id=proposta-salento-3 /esperienze/proposta-salento-3/ 301!
+/esperienza id=proposta-salento-3 /esperienze/proposta-salento-3/ 301!
+/esperienza.html id=proposta-salento-57 /esperienze/proposta-salento-57/ 301!
+/esperienza id=proposta-salento-57 /esperienze/proposta-salento-57/ 301!
+/esperienza.html id=proposta-valdo-100 /esperienze/proposta-valdo-100/ 301!
+/esperienza id=proposta-valdo-100 /esperienze/proposta-valdo-100/ 301!
+/esperienza.html id=proposta-valdo-101 /esperienze/proposta-valdo-101/ 301!
+/esperienza id=proposta-valdo-101 /esperienze/proposta-valdo-101/ 301!
+/esperienza.html id=proposta-valdo-102 /esperienze/proposta-valdo-102/ 301!
+/esperienza id=proposta-valdo-102 /esperienze/proposta-valdo-102/ 301!
+/esperienza.html id=proposta-valdo-103 /esperienze/proposta-valdo-103/ 301!
+/esperienza id=proposta-valdo-103 /esperienze/proposta-valdo-103/ 301!
+/esperienza.html id=proposta-valdo-105 /esperienze/proposta-valdo-105/ 301!
+/esperienza id=proposta-valdo-105 /esperienze/proposta-valdo-105/ 301!
+/esperienza.html id=proposta-valdo-107 /esperienze/proposta-valdo-107/ 301!
+/esperienza id=proposta-valdo-107 /esperienze/proposta-valdo-107/ 301!
+/esperienza.html id=valdo-55-flavescenza /esperienze/valdo-55-flavescenza/ 301!
+/esperienza id=valdo-55-flavescenza /esperienze/valdo-55-flavescenza/ 301!
+/esperienza.html id=proposta-valdo-57 /esperienze/proposta-valdo-57/ 301!
+/esperienza id=proposta-valdo-57 /esperienze/proposta-valdo-57/ 301!
+/esperienza.html id=proposta-valdo-59 /esperienze/proposta-valdo-59/ 301!
+/esperienza id=proposta-valdo-59 /esperienze/proposta-valdo-59/ 301!
+/esperienza.html id=proposta-valdo-64 /esperienze/proposta-valdo-64/ 301!
+/esperienza id=proposta-valdo-64 /esperienze/proposta-valdo-64/ 301!
+/esperienza.html id=proposta-valdo-65 /esperienze/proposta-valdo-65/ 301!
+/esperienza id=proposta-valdo-65 /esperienze/proposta-valdo-65/ 301!
+/esperienza.html id=proposta-valdo-66 /esperienze/proposta-valdo-66/ 301!
+/esperienza id=proposta-valdo-66 /esperienze/proposta-valdo-66/ 301!
+/esperienza.html id=proposta-valdo-68 /esperienze/proposta-valdo-68/ 301!
+/esperienza id=proposta-valdo-68 /esperienze/proposta-valdo-68/ 301!
+/esperienza.html id=proposta-valdo-74 /esperienze/proposta-valdo-74/ 301!
+/esperienza id=proposta-valdo-74 /esperienze/proposta-valdo-74/ 301!
+/esperienza.html id=proposta-valdo-80 /esperienze/proposta-valdo-80/ 301!
+/esperienza id=proposta-valdo-80 /esperienze/proposta-valdo-80/ 301!
+/esperienza.html id=proposta-valdo-88 /esperienze/proposta-valdo-88/ 301!
+/esperienza id=proposta-valdo-88 /esperienze/proposta-valdo-88/ 301!
+/esperienza.html id=proposta-valdo-90 /esperienze/proposta-valdo-90/ 301!
+/esperienza id=proposta-valdo-90 /esperienze/proposta-valdo-90/ 301!
+/esperienza.html id=proposta-valdo-91 /esperienze/proposta-valdo-91/ 301!
+/esperienza id=proposta-valdo-91 /esperienze/proposta-valdo-91/ 301!
+/esperienza.html id=proposta-valdo-93 /esperienze/proposta-valdo-93/ 301!
+/esperienza id=proposta-valdo-93 /esperienze/proposta-valdo-93/ 301!
+/esperienza.html id=proposta-valdo-94 /esperienze/proposta-valdo-94/ 301!
+/esperienza id=proposta-valdo-94 /esperienze/proposta-valdo-94/ 301!
+/esperienza.html id=proposta-valdo-95 /esperienze/proposta-valdo-95/ 301!
+/esperienza id=proposta-valdo-95 /esperienze/proposta-valdo-95/ 301!
+/esperienza.html id=proposta-valdo-97 /esperienze/proposta-valdo-97/ 301!
+/esperienza id=proposta-valdo-97 /esperienze/proposta-valdo-97/ 301!
+/esperienza.html id=proposta-valdo-98 /esperienze/proposta-valdo-98/ 301!
+/esperienza id=proposta-valdo-98 /esperienze/proposta-valdo-98/ 301!
+/esperienza.html id=proposta-valdo-99 /esperienze/proposta-valdo-99/ 301!
+/esperienza id=proposta-valdo-99 /esperienze/proposta-valdo-99/ 301!
+/esperienza.html id=una-poesia-sulla-sabbia /esperienze/una-poesia-sulla-sabbia/ 301!
+/esperienza id=una-poesia-sulla-sabbia /esperienze/una-poesia-sulla-sabbia/ 301!
+/esperienza.html id=il-ponte-che-guarda-barbana /esperienze/il-ponte-che-guarda-barbana/ 301!
+/esperienza id=il-ponte-che-guarda-barbana /esperienze/il-ponte-che-guarda-barbana/ 301!
+/esperienza.html id=un-borgo-tra-i-campi /esperienze/un-borgo-tra-i-campi/ 301!
+/esperienza id=un-borgo-tra-i-campi /esperienze/un-borgo-tra-i-campi/ 301!
+/esperienza.html id=dove-sta-il-nord /esperienze/dove-sta-il-nord/ 301!
+/esperienza id=dove-sta-il-nord /esperienze/dove-sta-il-nord/ 301!
+/esperienza.html id=i-guardiani-di-pietra /esperienze/i-guardiani-di-pietra/ 301!
+/esperienza id=i-guardiani-di-pietra /esperienze/i-guardiani-di-pietra/ 301!
+/esperienza.html id=l-isola-del-sole /esperienze/l-isola-del-sole/ 301!
+/esperienza id=l-isola-del-sole /esperienze/l-isola-del-sole/ 301!
 # Fine pagine statiche delle esperienze
 
 /*    /404.html  404

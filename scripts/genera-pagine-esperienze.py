@@ -219,11 +219,14 @@ def aggiorna_sitemap(esperienze: list[dict]) -> None:
 def aggiorna_redirects(esperienze: list[dict]) -> None:
     path = ROOT / "_redirects"
     testo = path.read_text(encoding="utf-8")
-    testo = testo.replace("/esperienza.html?id=", "/esperienze/")
-    # le vecchie schede Siracusa puntavano a esperienza.html?id=X: ora alla pagina statica
+    def siracusa(m):
+        slug = m.group(1)
+        if slug not in {e["id"] for e in esperienze}:
+            return m.group(0)
+        return f"/siracusa/schede/{slug}{m.group(2) or ''} /esperienze/{slug}/ 301"
     testo = re.sub(
-        r"(/esperienze/[a-z0-9-]+)(?!/)",
-        r"\1/",
+        r"/siracusa/schede/([a-z0-9-]+)(\.html)?\s+\S+\s+301",
+        siracusa,
         testo,
     )
     inizio = "# Pagine statiche delle esperienze\n"
@@ -231,8 +234,8 @@ def aggiorna_redirects(esperienze: list[dict]) -> None:
     righe = [inizio]
     for e in esperienze:
         slug = e["id"]
-        righe.append(f"/esperienza.html id={slug} /esperienze/{slug}/ 301")
-        righe.append(f"/esperienza id={slug} /esperienze/{slug}/ 301")
+        righe.append(f"/esperienza.html id={slug} /esperienze/{slug}/ 301!")
+        righe.append(f"/esperienza id={slug} /esperienze/{slug}/ 301!")
     righe.append(fine)
     blocco = "".join(x if x.endswith("\n") else x + "\n" for x in righe)
     if inizio in testo:
