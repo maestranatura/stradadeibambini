@@ -152,7 +152,7 @@ function frasiConteggi(c){
 function card(e, note=''){
   const vNote = (e.videos&&e.videos.length) ? `<p class="match-note">Video documentato · ${(e.videos||[]).length} clip</p>` : '';
   const desc=P(e.descrizione);
-  return `<article class="experience">${etichettaScheda(e)}${metaPercorso(e)}${e.codice?` <span class="provenance">${esc(e.codice)}</span>`:''}<h3><a href="esperienza.html?id=${encodeURIComponent(e.id)}">${esc(e.titolo)}</a></h3><p>${esc(e.aula)} · ${esc(e.community)}</p>${note?`<p class="match-note">${esc(note)}</p>`:''}${vNote}${desc?`<p>${esc(desc)}</p>`:''}<p class="tags">${esc((e.eta||[]).join(' · '))} / ${esc((e.gruppo||[]).map(g=>groupLabels[g]||g).join(' · '))}<br>${esc((e.discipline||[]).join(' · '))}</p>${e.contributo?raccontatoDaHtml(e):`<p class="provenance">${esc(P(e.provenienza||''))}</p>`}<p><a href="esperienza.html?id=${encodeURIComponent(e.id)}">Apri la scheda →</a> · <a href="aula.html?id=${encodeURIComponent(e.aula_id)}">Vai all’aula →</a></p></article>`;
+  return `<article class="experience">${etichettaScheda(e)}${metaPercorso(e)}${e.codice?` <span class="provenance">${esc(e.codice)}</span>`:''}<h3><a href="esperienza.html?id=${encodeURIComponent(e.id)}">${esc(e.titolo)}</a></h3><p>${esc(e.aula)} · ${esc(e.community)}</p>${note?`<p class="match-note">${esc(note)}</p>`:''}${vNote}${desc?`<p>${esc(desc)}</p>`:''}<p class="tags">${esc((e.eta||[]).join(' · '))} / ${esc((e.gruppo||[]).map(g=>groupLabels[g]||g).join(' · '))}<br>${esc((e.discipline||[]).join(' · '))}</p>${e.contributo?raccontatoDaHtml(e):`<p class="provenance">${esc(P(e.provenienza||''))}</p>`}<p><a href="esperienza.html?id=${encodeURIComponent(e.id)}">Apri la scheda →</a>${aulaEsiste(e.aula_id)?` · <a href="aula.html?id=${encodeURIComponent(e.aula_id)}">Vai all’aula →</a>`:''}</p></article>`;
 }
 
 // --- Contributi approvati (da /api/pubblicati: solo approvati, senza audio né contatti) ---
@@ -630,22 +630,39 @@ async function init(){
 init().catch(err=>{ console.error(err); const t=$('#place-panel')||$('#archive-results')||$('#file-count'); if(t) t.innerHTML='<p class="notice">Non è stato possibile caricare i dati del prototipo.</p>'; });
 
 
+
+let AULE_NOTE = null;
+function aulaEsiste(id){
+  if(!id || !AULE_NOTE) return false;
+  return AULE_NOTE.has(String(id));
+}
+function segnaNoindex(){
+  let m = document.querySelector('meta[name="robots"]');
+  if(!m){
+    m = document.createElement('meta');
+    m.setAttribute('name', 'robots');
+    document.head.appendChild(m);
+  }
+  m.setAttribute('content', 'noindex');
+}
+
 async function loadProtoData(){
   const [data, geo, communities, approvati] = await Promise.all([...['esperienze.json','luoghi.geojson','comunita.json'].map(x=>fetch(x).then(r=>{if(!r.ok) throw Error(x); return r.json();})), fetchApproved()]);
   mergeApproved(approvati, data, geo, communities);
   nascondiComunita(data, geo, communities);
   normalizzaVoci(data);
+  AULE_NOTE = new Set((geo.features||[]).filter(f=>f.geometry && f.geometry.type==='Point').map(f=>String(f.properties.id)));
   return {data, geo, communities};
 }
 
 window.initAulaPage = async function(){
   const root = $('#aula-root'); if(!root) return;
   const id = new URLSearchParams(location.search).get('id');
-  if(!id){ root.innerHTML = '<p class="notice">Manca l’identificativo dell’aula.</p>'; return; }
+  if(!id){ segnaNoindex(); root.innerHTML = '<p class="notice">Manca l’identificativo dell’aula.</p>'; return; }
   try{
     const {data, geo, communities} = await loadProtoData();
     const f = geo.features.find(x => x.properties.id === id && x.geometry.type === 'Point');
-    if(!f){ root.innerHTML = '<p class="notice">Aula non trovata in questo prototipo.</p>'; return; }
+    if(!f){ segnaNoindex(); root.innerHTML = '<p class="notice">Aula non trovata in questo prototipo.</p>'; return; }
     const p = f.properties;
     document.title = `${p.name} · La Strada dei Bambini`;
     const related = data.filter(e => e.aula_id === id);
@@ -831,7 +848,7 @@ function sezSintesi(e, k){
     if(t){ const st=SG(dg&&dg.stato||''); righe.push(['Domanda',`${/^[«“"]/.test(t)?esc(t):'«'+esc(t)+'»'}${st.sugg?' '+suggBadge():''}`]); }
   }
   return `<section class="sintesi" id="sintesi" aria-labelledby="sintesi-h"><h2 class="sintesi-h" id="sintesi-h">In sintesi</h2>${descr?`<p class="sintesi-testo">${esc(descr)}</p>`:''}${righe.length?`<dl class="sintesi-dl">${righe.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`:''}
-    <p class="sintesi-azioni"><a class="btn" href="mappa.html?aula=${encodeURIComponent(e.aula_id)}">Vedi sulla mappa</a><a class="btn btn-alt" href="aula.html?id=${encodeURIComponent(e.aula_id)}">Scheda dell’aula</a></p></section>`;
+    ${aulaEsiste(e.aula_id)?`<p class="sintesi-azioni"><a class="btn" href="mappa.html?aula=${encodeURIComponent(e.aula_id)}">Vedi sulla mappa</a><a class="btn btn-alt" href="aula.html?id=${encodeURIComponent(e.aula_id)}">Scheda dell’aula</a></p>`:''}</section>`;
 }
 // Il racconto: movimenti in colonna stretta, foto accanto al movimento, voci rientrate; i video si incorporano qui.
 function sezRacconto(e, k){
@@ -914,7 +931,8 @@ function sezLuogo(e, k){
     const dx=ul('Abilità',ab)+ul('Conoscenze',co)+ul('Traguardi',tr);
     return dx?`<div class="disc-riga"><p class="disc-nome">${esc(nome.t)}</p><div class="disc-dx">${dx}</div></div>`:`<div class="disc-riga solo"><p class="disc-nome">${esc(nome.t)}</p></div>`;
   }).join('');
-  const aule=(!(e.tappe||[]).length && (e.aule_collegate||[]).length)?`<p><strong>Aule collegate</strong> · ${e.aule_collegate.map(a=>`<a href="aula.html?id=${encodeURIComponent(a.id||a)}">${esc(String(a.nome||a).trim())}</a>`).join(' · ')}</p>`:'';
+  const auleCollegate=(e.aule_collegate||[]).filter(a=>aulaEsiste(a.id||a));
+  const aule=(!(e.tappe||[]).length && auleCollegate.length)?`<p><strong>Aule collegate</strong> · ${auleCollegate.map(a=>`<a href="aula.html?id=${encodeURIComponent(a.id||a)}">${esc(String(a.nome||a).trim())}</a>`).join(' · ')}</p>`:'';
   const links=(e.links||[]).filter(l=>l&&l.url);
   const appro=links.length?`<h3 class="uda-sub">Per approfondire</h3><ul class="uda-ul">${links.map(l=>`<li>${extLink(l.url, (l.label||l.url)+' ↗')}</li>`).join('')}</ul>`:'';
   if(!aule && !disc.length && !righe && !appro) return '';
@@ -1078,7 +1096,7 @@ function renderContributo(e, data){
   const k={tappa:false, proposta:false, contributo:true};
   const descr=P(e.descrizione);
   const righe=[['Dove',esc(e.aula||'')],['Chi',esc([e.classe,e.scuola].filter(Boolean).join(' · '))]].filter(([,v])=>v);
-  const sintesi=`<section class="sintesi" id="sintesi" aria-labelledby="sintesi-h"><h2 class="sintesi-h" id="sintesi-h">In sintesi</h2>${descr?`<p class="sintesi-testo">${esc(descr)}</p>`:''}${righe.length?`<dl class="sintesi-dl">${righe.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`:''}<p class="sintesi-azioni"><a class="btn" href="mappa.html?aula=${encodeURIComponent(e.aula_id)}">Vedi sulla mappa</a><a class="btn btn-alt" href="aula.html?id=${encodeURIComponent(e.aula_id)}">Scheda dell’aula</a></p></section>`;
+  const sintesi=`<section class="sintesi" id="sintesi" aria-labelledby="sintesi-h"><h2 class="sintesi-h" id="sintesi-h">In sintesi</h2>${descr?`<p class="sintesi-testo">${esc(descr)}</p>`:''}${righe.length?`<dl class="sintesi-dl">${righe.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`:''}${aulaEsiste(e.aula_id)?`<p class="sintesi-azioni"><a class="btn" href="mappa.html?aula=${encodeURIComponent(e.aula_id)}">Vedi sulla mappa</a><a class="btn btn-alt" href="aula.html?id=${encodeURIComponent(e.aula_id)}">Scheda dell’aula</a></p>`:''}</section>`;
   const racconto=sezRacconto(e,k);
   const vv=(e.voci_bambini||[]).map(voceContributo).filter(x=>x.testo);
   let voci='';
@@ -1128,11 +1146,11 @@ function attivaScheda(root){
 window.initEspPage = async function(){
   const root = $('#esp-root'); if(!root) return;
   const id = new URLSearchParams(location.search).get('id');
-  if(!id){ root.innerHTML = '<p class="notice">Manca l’identificativo dell’esperienza.</p>'; return; }
+  if(!id){ segnaNoindex(); root.innerHTML = '<p class="notice">Manca l’identificativo dell’esperienza.</p>'; return; }
   try{
     const {data} = await loadProtoData();
     const e = data.find(x => x.id === id);
-    if(!e){ root.innerHTML = '<p class="notice">Esperienza non trovata in archivio.</p>'; return; }
+    if(!e){ segnaNoindex(); root.innerHTML = '<p class="notice">Esperienza non trovata in archivio.</p>'; return; }
     document.title = `${e.titolo} · La Strada dei Bambini`;
     root.innerHTML = e.modello ? renderUda(e, data) : renderContributo(e, data);
     root.classList.add('scheda-pagina');
