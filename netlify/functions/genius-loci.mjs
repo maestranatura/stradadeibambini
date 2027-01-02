@@ -2260,6 +2260,44 @@ export function controlliPassi(testo, ctxTesto, g) {
   return out.join("\n");
 }
 
+// Passi: un solo numero, da 1 a n per ogni sezione, seguito dal punto e da uno spazio.
+// Toglie i numeri rimasti dal testo originale o raddoppiati dopo i filtri («3. 4.concludere»).
+export function numeraPassi(testo, finale = false) {
+  if (testo == null || testo === "") return testo;
+  let dentro = false, k = 0;
+  const segno = /^\s*(?:(?:[-–*•]\s+)?(?:\*\*)?)\d{1,2}[.)](?:\*\*)?(?!\d)(?:\s*|$)/;
+  const successivo = /^\s*(?:\*\*)?\d{1,2}[.)](?:\*\*)?(?![\d])/u;
+  const pulisci = (riga) => {
+    if (!segno.test(riga)) return riga;
+    let resto = riga.replace(segno, "");
+    // ulteriori numeri di elenco all'inizio dello stesso passo
+    while (successivo.test(resto)) resto = resto.replace(successivo, "").trimStart();
+    if (!resto.trim()) return finale ? null : riga;
+    if (finale) resto = resto.replace(/^(\p{Ll})/u, c => c.toUpperCase());
+    return `${++k}. ${resto.trimStart()}`;
+  };
+  const out = [];
+  for (const riga of String(testo).split("\n")) {
+    const mt = riga.match(RE_TITOLO);
+    if (mt) {
+      k = 0;
+      const parte = chiaveTitolo(mt[1]);
+      dentro = PARTI_PASSI.has(parte) || ["idee per il tuo territorio", "idee generali"].includes(parte);
+      const coda = riga.slice(mt[0].length);
+      if (dentro && coda.trim()) {
+        const nuova = pulisci(coda);
+        out.push(riga.slice(0, mt[0].length) + (nuova == null ? "" : " " + nuova.trimStart()));
+      } else out.push(riga);
+      continue;
+    }
+    if (riga.trim() === "Libri di testo liberi:") dentro = false;
+    if (!dentro) { out.push(riga); continue; }
+    const nuova = pulisci(riga);
+    if (nuova !== null) out.push(nuova);
+  }
+  return out.join("\n");
+}
+
 // Risposta a due livelli: al massimo 220 parole (450 nell'approfondimento), traguardi e segni esclusi. Se il modello sfora,
 // tolgo l'ultimo passo della parte più lunga, lasciando almeno 2 passi per parte e il passo che chiude il ciclo.
 export function tagliaParole(testo, max = 220) {
@@ -2336,7 +2374,7 @@ export async function rispondi(cfg, domanda, { approfondisci = false } = {}) {
     const luoghi = gerarchia.livello === "territorio" ? ctx.fonti.filter(f => f.tipo === "aula" || /^TERRITORIO|knowledge base territoriale|Libro di testo km0/i.test(f.titolo || "")).map(f => `${f.titolo} [S${f.n}]`) : [];
     const rigaLuoghi = luoghi.length ? `\nLUOGHI E CONTENUTI DEL TERRITORIO TRA LE FONTI (per «Cosa si impara qui:»): ${luoghi.join("; ")}.` : "";
     let grezza;
-    const elabora = gz => aggiungiInvito(verificaCitazioni(togliRaccontoLuogoGenerale(assicuraLetteratura(separaLetteratura(espandiCodici(verificaLetteratura(controlliPassi(verificaPassi(soloParti(ripulisci(gz), gerarchia), ctx.testo), ctx.testo, gerarchia), ctx.testo), ctx.codici, ctx.fonti, domanda), ctx.fonti, studiLetteratura()), ctx.fonti, ctx.testo, domanda), domanda), ctx.fonti, ctx.testiNorm), domanda);
+    const elabora = gz => numeraPassi(aggiungiInvito(verificaCitazioni(togliRaccontoLuogoGenerale(assicuraLetteratura(separaLetteratura(espandiCodici(verificaLetteratura(controlliPassi(verificaPassi(soloParti(ripulisci(numeraPassi(gz)), gerarchia), ctx.testo), ctx.testo, gerarchia), ctx.testo), ctx.codici, ctx.fonti, domanda), ctx.fonti, studiLetteratura()), ctx.fonti, ctx.testo, domanda), domanda), ctx.fonti, ctx.testiNorm), domanda), true);
     const passiContenuto = t => { let dentro = false, n = 0; for (const r of String(t || "").split("\n")) { const mt = r.match(RE_TITOLO); if (mt) { dentro = chiaveTitolo(mt[1]) === "cosa si impara qui"; continue; } if (dentro && /^\s*\d+[.)]\s/.test(r)) n++; } return n; };
     if (gerarchia.livello === "territorio") {
       // risposta a due livelli: due chiamate in parallelo, così il metodo e i contenuti restano separati davvero.
@@ -2391,6 +2429,7 @@ export async function rispondi(cfg, domanda, { approfondisci = false } = {}) {
     if (risposta && /^(Come vivere l['’]esperienza|Cosa si impara qui):$/m.test(risposta)) { let k = 0; risposta = risposta.split("\n").filter(r => !/^– può concorrere a /.test(r) || ++k === 1).join("\n"); }
     // livello territorio: le attività sono nella nostra comunità, il titolo è «I passi:»
     if (gerarchia.livello === "territorio" && risposta) risposta = risposta.replace(/^I passi per il tuo territorio:$/m, "I passi:");
+    if (risposta) risposta = numeraPassi(risposta, true);
     // la frase del sito va su ogni risposta con passi (non sui rifiuti fuori tema)
     const nota = /^\s*\d+[.)]\s/m.test(risposta || "") ? notaLivello(gerarchia) : "";
     return { risposta: risposta ? (nota ? `${nota}\n\n${risposta}` : risposta) : aggiungiInvito("Non lo so.", domanda), fonti, livello: gerarchia.livello };
