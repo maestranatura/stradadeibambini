@@ -84,7 +84,7 @@
   <p>Durata: i contributi non ancora approvati sono conservati per 12 mesi dall’invio e poi cancellati. L’Associazione MANES si impegna a cancellare nello stesso termine anche le copie rimaste in Netlify Forms, con un intervento manuale. I contributi pubblicati restano finché la scheda rimane sul sito, oppure fino a una tua richiesta di cancellazione. Audio e foto caricati ma mai arrivati con un modulo (prove, invii abbandonati) possono essere cancellati da chi cura il sito se sono più vecchi di un’ora.</p>
 
   <h3>Genius Loci</h3>
-  <p>Se fai una domanda al Genius Loci, il testo (fino a 300 caratteri) è inviato alla funzione del sito e da lì al modello di intelligenza artificiale per preparare la risposta. Il fornitore predefinito nel codice è Mistral AI (UE). È possibile configurare un altro fornitore compatibile. La domanda non viene salvata dal nostro codice in un archivio di conversazioni.</p>
+  <p>Se fai una domanda al Genius Loci, il testo (fino a 300 caratteri) è inviato alla funzione del sito e da lì al modello di intelligenza artificiale per preparare la risposta. Il fornitore è Google, tramite la Gemini API. Se Gemini non risponde, la domanda può essere elaborata dal fornitore di riserva, Mistral AI (UE). La domanda non viene salvata dal nostro codice in un archivio di conversazioni. Sul piano gratuito, Google può usare le domande e le risposte per migliorare i propri servizi: per questo non inserire dati personali.</p>
   <p>Per evitare abusi, il sito conta quante domande arrivano in un giorno (in tutto il sito, al massimo 200, e per indirizzo di rete, al massimo 15, salvo limiti diversi configurati). L’indirizzo IP non è conservato in chiaro: se ne tiene un’impronta (hash SHA-256 del giorno e dell’IP, accorciata) insieme al solo numero di domande di quel giorno, nell’archivio Netlify Blobs «genius-loci-limiti». Questi conteggi sono conservati per 30 giorni e poi cancellati automaticamente.</p>
   <p>Ti chiediamo di non scrivere dati personali nelle domande. Base giuridica: esecuzione della richiesta che ci fai (art. 6, par. 1, lett. b, GDPR) e, per i soli conteggi di limite, interesse legittimo a tenere aperto e sostenibile il servizio (art. 6, par. 1, lett. f).</p>
 
@@ -109,7 +109,8 @@
   <ul>
     <li><strong>Netlify</strong> — hosting del sito, modulo Contribuisci (Netlify Forms), archivi privati (Blobs) e funzioni.</li>
     <li><strong>Resend</strong> — invio dell’avviso email a chi cura i contributi, quando è configurato.</li>
-    <li><strong>Mistral AI (UE)</strong> — elaborazione delle domande del Genius Loci (fornitore predefinito).</li>
+    <li><strong>Google (Gemini API)</strong> — elaborazione delle domande del Genius Loci.</li>
+    <li><strong>Mistral AI (UE)</strong> — fornitore di riserva delle domande del Genius Loci, solo se Gemini non risponde.</li>
     <li><strong>MapTiler</strong> — immagini satellitari della mappa, solo se scegli lo sfondo «Satellite» (e il logo del fornitore).</li>
     <li><strong>OpenTopoMap e OpenStreetMap</strong> — sfondo topografico predefinito della mappa (mattonelle delle carte).</li>
     <li><strong>Komoot Photon e Nominatim (OpenStreetMap)</strong> — ricerca del nome di un luogo nel modulo Contribuisci.</li>
