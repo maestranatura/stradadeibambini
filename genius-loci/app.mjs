@@ -123,7 +123,10 @@ async function faseDue(domanda, res, body) {
     box.innerHTML = rispostaLlmHtml(j, res) + NOTA_LLM;
     if (j.approfondimento) aggiungiApprofondisci(box, domanda, j.approfondimento, res);
   } catch (e) {
-    box.innerHTML = '<p class="gl-fonte">La risposta scritta non è disponibile adesso: qui sotto trovi le schede pertinenti.</p>';
+    const quota = e && e.message && e.message.startsWith('Il Genius Loci ha ricevuto troppe domande');
+    box.innerHTML = quota
+      ? '<p class="gl-fonte">' + esc(e.message) + '</p>'
+      : '<p class="gl-fonte">La risposta scritta non è disponibile adesso: qui sotto trovi le schede pertinenti.</p>';
   }
 }
 
