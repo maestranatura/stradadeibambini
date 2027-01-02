@@ -24,7 +24,11 @@
 //
 // Variabili d'ambiente (solo nomi; i valori si mettono nel pannello Netlify, mai nel codice):
 //   GENIUS_LOCI_ABILITATO          "true" per accendere (qualsiasi altro valore = spento)
-//   GENIUS_LOCI_PROVIDER           "openai-compatibile" (OpenAI, Gemini, Mistral, Groq, OpenRouter…) | "anthropic"
+//   GENIUS_LOCI_PROVIDER           "openai-compatibile" (OpenAI, Gemini, Mistral, Groq, OpenRouter…) | "anthropic" | "mistral" (come openai-compatibile) | "gemini" (API Gemini nativa, generateContent)
+//   GEMINI_API_KEY                 solo con GENIUS_LOCI_PROVIDER=gemini: chiave Gemini (lato server)
+//   GEMINI_MODELLO                 solo con gemini: modello (predefinito gemini-3.5-flash-lite)
+//   GEMINI_MODELLO_RISERVA         solo con gemini: modello usato una sola volta se il primo non risponde, non esiste o è a quota (predefinito gemini-3.1-flash-lite)
+//   GEMINI_BASE_URL                solo con gemini: base dell'API (predefinito https://generativelanguage.googleapis.com/v1beta)
 //   GENIUS_LOCI_API_KEY            chiave del provider scelto
 //   GENIUS_LOCI_MODELLO            nome del modello (predefinito mistral-medium-latest; alternative provate: mistral-small-2603, mistral-large-latest)
 //   GENIUS_LOCI_BASE_URL           solo per openai-compatibile: base dell'API (predefinito https://api.mistral.ai/v1)
@@ -51,11 +55,19 @@ const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
   status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
 
 function configurazione() {
-  const provider = env("GENIUS_LOCI_PROVIDER", "openai-compatibile");
+  const providerScelto = env("GENIUS_LOCI_PROVIDER", "openai-compatibile");
+  // "gemini" usa l'API Gemini; "mistral" è un alias di "openai-compatibile". Per tornare a Mistral basta rimettere
+  // GENIUS_LOCI_PROVIDER a "mistral" oppure "openai-compatibile": chiave, modello e base URL di Mistral restano quelli.
+  const gemini = providerScelto === "gemini";
+  const provider = providerScelto === "mistral" ? "openai-compatibile" : providerScelto;
   const cfg = {
     acceso: env("GENIUS_LOCI_ABILITATO", "") === "true",
-    provider, chiave: env("GENIUS_LOCI_API_KEY", ""), modello: env("GENIUS_LOCI_MODELLO", "") || "mistral-medium-latest",
-    baseUrl: (env("GENIUS_LOCI_BASE_URL", "") || "https://api.mistral.ai/v1").replace(/\/+$/, ""),
+    provider,
+    chiave: gemini ? env("GEMINI_API_KEY", "") : env("GENIUS_LOCI_API_KEY", ""),
+    modello: gemini ? (env("GEMINI_MODELLO", "") || "gemini-3.5-flash-lite") : (env("GENIUS_LOCI_MODELLO", "") || "mistral-medium-latest"),
+    baseUrl: gemini
+      ? (env("GEMINI_BASE_URL", "") || "https://generativelanguage.googleapis.com/v1beta").replace(/\/+$/, "")
+      : (env("GENIUS_LOCI_BASE_URL", "") || "https://api.mistral.ai/v1").replace(/\/+$/, ""),
     maxTokens: Math.min(num("GENIUS_LOCI_MAX_TOKENS", 700), 1500),
     timeoutMs: Math.min(num("GENIUS_LOCI_TIMEOUT_MS", 0), 55000),
     temperatura: Number.isFinite(parseFloat(env("GENIUS_LOCI_TEMPERATURA", ""))) ? parseFloat(env("GENIUS_LOCI_TEMPERATURA", "")) : 0.1,
@@ -64,7 +76,8 @@ function configurazione() {
     passi: Math.min(num("GENIUS_LOCI_PASSI", 8), 12),
   };
   Object.assign(cfg, ragionamentoDi(cfg.modello, env("GENIUS_LOCI_RAGIONAMENTO", ""), num("GENIUS_LOCI_TOKEN_RAGIONAMENTO", 0)));
-  cfg.pronto = cfg.acceso && !!cfg.chiave && !!cfg.modello && (provider === "anthropic" || (provider === "openai-compatibile" && !!cfg.baseUrl));
+  if (gemini) cfg.modelloRiserva = env("GEMINI_MODELLO_RISERVA", "") || "gemini-3.1-flash-lite";
+  cfg.pronto = cfg.acceso && !!cfg.chiave && !!cfg.modello && (provider === "anthropic" || provider === "gemini" || (provider === "openai-compatibile" && !!cfg.baseUrl));
   return cfg;
 }
 
@@ -1330,11 +1343,52 @@ export function ragionamentoDi(modello, scelto = "", extra = 0) {
   return { ragionamento: sforzo, tokenRagionamento: margine };
 }
 export const maxTokensDi = (cfg, approfondisci) => (approfondisci ? Math.min(cfg.maxTokens * 2, 1600) : cfg.maxTokens) + (cfg.tokenRagionamento || 0) * (approfondisci ? 2 : 1);
+// Gemini (API nativa generateContent): stesso prompt di sistema, stesso messaggio utente, stessa temperatura e stessi token massimi.
+// La chiave va nell'header x-goog-api-key, mai nell'URL.
+export const MESSAGGIO_QUOTA = "Il Genius Loci ha ricevuto troppe domande in poco tempo: riprova tra un minuto.";
+const erroreQuota = () => Object.assign(new Error("provider 429"), { quota: true });
+async function chiamaGemini(cfg, utente, max_tokens, timeoutMs) {
+  const modelli = [cfg.modello, cfg.modelloRiserva].filter((m, i, a) => m && a.indexOf(m) === i);
+  let quota = false;
+  for (let i = 0; i < modelli.length; i++) {
+    const modello = modelli[i];
+    let r;
+    try {
+      r = await fetch(cfg.baseUrl + "/models/" + encodeURIComponent(modello) + ":generateContent", { method: "POST", signal: AbortSignal.timeout(timeoutMs),
+        headers: { "content-type": "application/json", "x-goog-api-key": cfg.chiave },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: PROMPT_SISTEMA }] },
+          contents: [{ role: "user", parts: [{ text: utente }] }],
+          generationConfig: { temperature: cfg.temperatura ?? 0.1, maxOutputTokens: max_tokens },
+        }) });
+    } catch (e) {
+      // rete o tempo scaduto: una sola volta il modello di riserva, nessun altro tentativo
+      if (i + 1 < modelli.length) continue;
+      throw e;
+    }
+    // 429 = quota (anche per singolo modello), 404 = modello inesistente, 5xx = il modello non risponde: si passa una volta alla riserva
+    if (!r.ok) {
+      if (r.status === 429) quota = true;
+      if ((r.status === 429 || r.status === 404 || r.status >= 500) && i + 1 < modelli.length) continue;
+      if (r.status === 429 || quota) throw erroreQuota();
+      throw new Error("provider " + r.status);
+    }
+    const j = await r.json();
+    const parti = j.candidates?.[0]?.content?.parts || [];
+    const testo = parti.filter(p => !p.thought).map(p => p.text || "").join("").trim();
+    if (!testo && i + 1 < modelli.length) continue;
+    return testo;
+  }
+  if (quota) throw erroreQuota();
+  throw new Error("provider");
+}
+
 export async function chiamaModello(cfg, domanda, ctx, generali = false, approfondisci = false) {
   const utente = `${generali ? "FONTI DI METODO GENERALI (la ricerca non ha trovato schede sul tema preciso della domanda)" : "FONTI"}\n\n${ctx}\n\nDOMANDA\n${domanda}${approfondisci ? `\n\n${RICHIESTA_APPROFONDIMENTO}` : ""}`;
   // le due chiamate partono insieme: con il ragionamento c'è più margine, sempre sotto i 60 s delle Netlify Functions
   const ctrl = AbortSignal.timeout(cfg.timeoutMs || (cfg.ragionamento && cfg.ragionamento !== "none" ? 50000 : approfondisci ? 25000 : 20000));
   const max_tokens = maxTokensDi(cfg, approfondisci);
+  if (cfg.provider === "gemini") return chiamaGemini(cfg, utente, max_tokens, cfg.timeoutMs || (approfondisci ? 25000 : 20000));
   if (cfg.provider === "anthropic") {
     const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", signal: ctrl,
       headers: { "content-type": "application/json", "x-api-key": cfg.chiave, "anthropic-version": "2023-06-01" },
@@ -2284,6 +2338,7 @@ export async function rispondi(cfg, domanda, { approfondisci = false } = {}) {
     const nota = /^\s*\d+[.)]\s/m.test(risposta || "") ? notaLivello(gerarchia) : "";
     return { risposta: risposta ? (nota ? `${nota}\n\n${risposta}` : risposta) : aggiungiInvito("Non lo so.", domanda), fonti, livello: gerarchia.livello };
   } catch (e) {
+    if (e?.quota) return { errore: MESSAGGIO_QUOTA, status: 429 };
     return { errore: "Il servizio di risposta scritta non ha risposto.", status: 502 };
   }
 }
