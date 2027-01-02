@@ -188,7 +188,7 @@ def aggiorna_archivio(esperienze: list[dict]) -> None:
         )
     blocco = (
         "<!-- elenco-statico-esperienze -->\n"
-        '  <nav class="elenco-statico-esperienze" aria-label="Tutte le esperienze">\n'
+        '  <nav class="elenco-statico-esperienze sr-only" inert aria-label="Tutte le esperienze">\n'
         '    <h2 class="page-title" style="font-weight:400;font-size:22px">Tutte le schede</h2>\n'
         "    <ul>\n      " + "\n      ".join(voci) + "\n    </ul>\n"
         "  </nav>\n"
