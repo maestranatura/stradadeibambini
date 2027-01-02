@@ -909,6 +909,10 @@ export function assicuraLetteratura(testo, fonti = [], ctxTesto = "", domanda = 
         // sostieniPasso confronta solo con la base di metodo e lo toglierebbe
         const citaUda = [...r.matchAll(/\[S(\d+)\]/g)].some(m => fonti.some(f => String(f.n) === m[1] && f.tipo === "uda"));
         if (citaUda) return r;
+        // passo che cita un materiale nostro già controllato da verificaPassi (guida, schede del team, rielaborazioni):
+        // sostieniPasso lo confronta in modo stretto e lo toglierebbe, lasciando solo la letteratura
+        const citaNostro = [...r.matchAll(/\[S(\d+)\]/g)].some(m => fonti.some(f => String(f.n) === m[1] && !f.lett && f.tipo !== "normativa"));
+        if (citaNostro) return r;
         return sostieniPasso(r, ctxTesto, fonti) || "";
       }).filter(r => r !== "");
     }
@@ -2361,6 +2365,24 @@ export async function rispondi(cfg, domanda, { approfondisci = false } = {}) {
       grezza = await chiamaModello(cfg, domanda, rigaLivello(gerarchia) + rigaLuoghi + "\n\n" + notaGen + testoConLetteratura(ctx, (resN ? 30000 : gerarchia.livello === "uda" ? 15000 : 24000) + (conL ? 4000 : 0) + (approfondisci ? 8000 : 0)), generali, approfondisci);
     }
     let risposta = elabora(grezza);
+    if (risposta && /libr[oi] di testo liber|libro libero|libri liberi/i.test(domanda)) {
+      const libri = [];
+      for (const b of String(ctx.testo || "").split("\n\n---\n\n")) {
+        const testa = b.split("\n")[0] || "";
+        if (!/Libro di testo libero\./.test(testa)) continue;
+        const n = (testa.match(/^\[S(\d+)\]/) || [])[1];
+        const titolo = (testa.match(/«(Libro di testo libero\.[^»]+)»/) || [])[1];
+        if (!n || !titolo || libri.some(x => x.titolo === titolo)) continue;
+        const classe = (b.match(/Ordine e classe:\s*(.+?)\.\s*Disciplina:/) || [])[1] || "";
+        const disc = (b.match(/Disciplina: ([^.]+)\./) || [])[1] || "";
+        const lic = (b.match(/Licenza:\s*(.+?)\s*Edizione:/) || [])[1] || "";
+        libri.push({ n, titolo: titolo.replace(/^Libro di testo libero\.\s*/, ""), classe: classe.trim(), disc: disc.trim(), lic: lic.trim() });
+      }
+      if (libri.length && !libri.some(x => risposta.includes(x.titolo))) {
+        const righe = libri.slice(0, 3).map(x => `– ${x.titolo}${x.disc ? ", " + x.disc : ""}${x.classe ? ", " + x.classe : ""}${x.lic ? ". Licenza: " + x.lic : ""} [S${x.n}].`);
+        risposta = `${risposta}\n\nLibri di testo liberi:\n${righe.join("\n")}`;
+      }
+    }
     // risposta di rifiuto (fuori tema): niente fonti mostrate
     let fonti = /\[S\d+\]/.test(risposta || "") || /^Dalla letteratura di riferimento:/m.test(risposta || "") || ctx.fonti.some(f => f.lett) ? ctx.fonti : [];
     if (risposta) risposta = risposta.replace(/^((?:Come vivere l['’]esperienza|Cosa si impara qui):)\n\s*\n/gm, "$1\n").replace(/^(\d+[.)] .*)\n\s*\n(?=\d+[.)] )/gm, "$1\n");
