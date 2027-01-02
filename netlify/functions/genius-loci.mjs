@@ -874,7 +874,12 @@ export function assicuraLetteratura(testo, fonti = [], ctxTesto = "", domanda = 
   const tienePasso = r => {
     if (!r.trim() || /^\s*\d+[.)]\s*$/.test(r)) return r;
     // un passo che copia lo studio si toglie intero (la parte pedagogica, se manca, arriva dalla base)
-    if (parladiStudio(r, lett) || sovrapponeStudio(r, perS)) return null;
+    if (parladiStudio(r, lett)) return null;
+    // se la riga cita una nostra scheda o un materiale nostro, la somiglianza di parole comuni
+    // («bambini», «scuola», «alberi») con uno studio non basta a toglierla: prima sparivano racconto e passi
+    // di una nostra UDA e restava solo la letteratura.
+    const nostre = [...r.matchAll(/\[S(\d+)\]/g)].some(m => !lett.some(f => String(f.n) === m[1]));
+    if (!nostre && sovrapponeStudio(r, perS)) return null;
     return r;
   };
   for (const p of parti) if (PARTI_METODO.has(p.tit)) p.righe = p.righe.map(r => {
@@ -898,7 +903,14 @@ export function assicuraLetteratura(testo, fonti = [], ctxTesto = "", domanda = 
     for (const p of parti) if (titPassiVivere.has(p.tit)) p.righe = [];
   } else if (parti.some(p => titPassiVivere.has(p.tit)) || chiedeComeVivere || temaPassi.apprend || temaPassi.salutogen || temaPassi.uscita) {
     for (const p of parti) if (titPassiVivere.has(p.tit)) {
-      p.righe = p.righe.map(r => /^\s*\d+[.)]\s/.test(r) ? (sostieniPasso(r, ctxTesto, fonti) || "") : r).filter(r => r !== "");
+      p.righe = p.righe.map(r => {
+        if (!/^\s*\d+[.)]\s/.test(r)) return r;
+        // passo che cita una nostra UDA: lo ha già controllato verificaPassi sulla scheda;
+        // sostieniPasso confronta solo con la base di metodo e lo toglierebbe
+        const citaUda = [...r.matchAll(/\[S(\d+)\]/g)].some(m => fonti.some(f => String(f.n) === m[1] && f.tipo === "uda"));
+        if (citaUda) return r;
+        return sostieniPasso(r, ctxTesto, fonti) || "";
+      }).filter(r => r !== "");
     }
     const nuovi = passiDallaBase(ctxTesto, fonti, domanda, 3);
     const vuolePassi = chiedeComeVivere || temaPassi.apprend || temaPassi.salutogen || temaPassi.uscita;
